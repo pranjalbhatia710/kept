@@ -40,7 +40,7 @@ button,summary,a{touch-action:manipulation}
 .status:empty{margin:0}
 .after{margin-top:1rem;font-size:.92rem}
 code{font:500 .93em/1.5 "SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}
-.after code{font-weight:bold;color:var(--blue)}
+.after .inline{font-size:inherit;min-height:auto;padding:0;line-height:inherit}.after code{font-weight:bold;color:var(--blue)}
 details{margin-top:.8rem}
 summary{font-weight:600;color:var(--blue);font-size:.93rem;cursor:pointer;padding:.41rem 0}
 details p{margin:.42rem 0 .75rem;font-size:.9rem;color:var(--dim);max-width:64ch}
@@ -190,7 +190,7 @@ details p{margin:.42rem 0 .75rem;font-size:.9rem;color:var(--dim);max-width:64ch
 <p id="prompt" class="copySource">Use this conversation and my edits to see what worked and what still gets in the way. Keep the parts I chose. Let today’s request take priority. If I repeat myself, try a different fix. Make a useful first pass and check it. Ask one specific question only if the answer would change the result.</p>
 </div>
 <div id="installed" hidden>
-<p class="note">Open the unzipped <strong>Kept</strong> folder in <span class="appname"></span>. Paste this setup message once. <a class="underlink" href="https://github.com/pranjalbhatia710/kept/releases/latest/download/Kept.zip">Get the ZIP ↗</a></p>
+<p class="note">Open the unzipped <strong>Kept</strong> folder containing <code>install.py</code> in <span class="appname"></span>. Paste this setup message once. <a class="underlink" href="https://github.com/pranjalbhatia710/kept/releases/latest/download/Kept.zip">Get the ZIP ↗</a></p>
 <p id="message" class="copySource"></p>
 </div>
 <div class="actions">
@@ -198,7 +198,7 @@ details p{margin:.42rem 0 .75rem;font-size:.9rem;color:var(--dim);max-width:64ch
 <button class="textBtn" id="try">Copy with example</button>
 </div>
 <div id="next" hidden>
-<p class="after">Then open your project in a new session and try <code id="invoke"></code></p>
+<p class="after">In a new session, select or paste a draft and add <code id="invoke"></code> Or <button class="textBtn inline" id="fullExample">copy a complete example</button>.</p>
 <details id="terminal">
  <summary>Install from Terminal instead</summary>
  <p>From the unzipped folder, run this with Python 3.</p>
@@ -241,7 +241,7 @@ details p{margin:.42rem 0 .75rem;font-size:.9rem;color:var(--dim);max-width:64ch
 </details>
 <details>
 <summary>How do I remove Kept?</summary>
-<p>In an ordinary chat, stop using the prompt. To remove the installed skill, remove only the <code>kept</code> folder you added to <code>~/.agents/skills/</code> or <code>~/.claude/skills/</code>. For a project install, look under that project instead of your home folder.</p>
+<p>In an ordinary chat, start a new conversation or tell your assistant to disregard the Kept prompt. To remove the installed skill, remove only the <code>kept</code> folder you added to <code>~/.agents/skills/</code> or <code>~/.claude/skills/</code>. For a project install, look under that project instead of your home folder.</p>
 <p>Saved local notes are separate. If needed, ask Kept to clear your Kept profile and verify the result before removing the skill.</p>
 </details>
 </footer>
@@ -340,6 +340,10 @@ el('copyCommand').onclick=()=>copyText(apps[active].command,'Command copied. Run
 el('try').onclick=()=>{
   const sample=[el('prompt').textContent,el('draft').textContent,examples[example][0],'Make it shorter. Return just the revised notice.'];
   copyText(sample.join('\n\n'),'Prompt and example copied. Paste into a chat to try it.');
+};
+el('fullExample').onclick=()=>{
+  const sample=[examples[example][0],el('draft').textContent,'Make it shorter. Return just the revised notice.'];
+  copyText(apps[active].shortcut+' '+sample.join(' '),'Example copied. Paste in a new '+apps[active].name+' session.');
 };
 el('privacyLink').onclick=()=>{el('privacy').open=true};
 if(location.hash==='#privacy')el('privacy').open=true;

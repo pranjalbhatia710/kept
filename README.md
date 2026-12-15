@@ -22,7 +22,7 @@ No installation needed. The prompt uses what the chat can see.
 
 ## Codex and Claude Code
 
-Unzip **Kept** and open **Start.html**. Choose your app, copy the setup message and paste it in that app with the unzipped folder open. This works without a terminal. Start a new session in your project.
+Unzip **Kept** and open **Start.html**. Choose your app, copy the setup message and paste it in that app with the unzipped folder open. This works without a terminal. Start a new session in your project and select or paste a draft. The guide also includes a complete example you can copy.
 
 | App | Try it on an existing draft | Or install from the unzipped folder |
 | --- | --- | --- |

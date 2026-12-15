@@ -94,7 +94,7 @@ def main():
                 install(dest, files)
                 print("Installed at", dest)
         if not args.dry_run:
-            print("Start a new conversation. No history was imported.")
+            print("No history was imported. Select or paste a draft in a new session, then try")
             if "codex" in targets:
                 print("Codex       $kept Make this clearer.")
             if "claude" in targets:
