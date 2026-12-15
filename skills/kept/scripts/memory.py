@@ -61,7 +61,7 @@ def mentioned_only(text, start, end):
     before, after = text[:start].rstrip(), text[end:].lstrip(" .,;:!?。、")
     quotes = (('"','"'), ("'", "'"), ('“','”'), ('‘','’'), ('«','»'), ('⟨','⟩'),
               ('「','」'), ('『','』'), ('„','“'), (chr(96),chr(96)))
-    return (any(before.endswith(l) and after.startswith(r) for l,r in quotes)
+    return (any(before.endswith(left) and after.startswith(right) for left, right in quotes)
             or bool(re.search(r"\b(?:no|not|never|without|avoid|sin|don['’]t|do not|instead of)"
                               r"(?:\s+\w+){0,3}$", before)))
 
