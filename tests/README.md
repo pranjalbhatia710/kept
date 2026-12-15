@@ -47,3 +47,17 @@ We installed the packaged helper for both apps with a fresh local profile for ea
 The third profile started empty. For each, we replayed a Codex prompt asking to make the workshop poster more beautiful for a neighborhood print shop window. Three separate GPT-6.3 Astra sessions got their corresponding hook output and a common brief. It fixed the five lines of copy, two ink colors, paper color, 360 × 480 canvas and Georgia or Arial type. Each could run the installed reader. We kept the first SVG from each session and included every result.
 
 Before opening the outputs we set two checks. The date and hour should share headline prominence for the passerby. The owl should be the main graphic and span at least half the width and one third of the height for the illustration case. A separate reviewer scored the three images without the histories. Only the center poster gave the hour and date headline prominence, using a red panel near the bottom. All three met the owl criterion, including the empty profile. We cannot attribute the owl's prominence to Kept. With one sample per condition, random variation could explain the differences. No real customer rated these designs.
+
+## Could an ordinary chat carry the missing clues?
+
+After seeing the failures, we revisited three projects with no answer choices. These six responses are a diagnostic on known cases. They do not count as a new blind benchmark.
+
+In separate sessions for each side, Astra received the released plain [prompt](https://github.com/pranjalbhatia710/kept/releases/download/v0.2.0/Kept-prompt.txt), the six earlier user messages for each project and “Kept handoff”. We copied its examples verbatim into fresh Terra sessions along with the prompt and new questions. Each reader answered freely. We fixed the expected decisions before generating the handoffs.
+
+| Prior project | What transferred to the next task | What got lost |
+| --- | --- | --- |
+| Cycling group → Sunday walk | One group pauses to regroup. The other walks separately and meets at the end. | Neither intended distinction was lost. Automatic recall had missed both Spanish corrections. |
+| Donation slip → printed map | The copier constraint led to a dividing line. | The other reader proposed a natural boundary and labels. It omitted the chosen grey panels. |
+| Duplicate tags → invalid stock row | One policy rejects the batch. The other reports the bad row and writes the valid ones. | Both policies survived. |
+
+The readers carried five of the six intended decisions into their answers. In the miss, the correct panel preference was right there in the handoff. Getting the evidence to the model is only part of the problem. A person still has to move the examples between ordinary chats.
