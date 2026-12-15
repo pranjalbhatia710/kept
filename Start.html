@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Kept · Start here</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#fffdf5;--ink:#142551;--blue:#1d41b4;--dim:#475579;--rule:#c9c9bd;--signal:#af3317;--cream:#fff3d3;--hot:#f35d36;--pale:#edf1ff;color:var(--ink);background:var(--paper);font:17px/1.49 "Avenir Next",Avenir,"Segoe UI",Helvetica,Arial,sans-serif}
+body{margin:0}main{width:min(1090px,91vw);margin:clamp(1rem,2.6vw,2rem) auto 3rem}
+header>svg{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+h1,h2,h3,p,blockquote,pre{margin:0}
+h1{font-size:clamp(1.12rem,2.17vw,1.57rem);font-weight:530;line-height:1.24;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(1.56rem,3vw,2.05rem);font-weight:675;line-height:1.14;letter-spacing:-.055em}
+a{color:var(--blue);text-underline-offset:.22em;text-decoration-thickness:1px}
+button{border:none;background:none;font:inherit;color:inherit;cursor:pointer;line-height:1.3;min-height:44px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+::selection{background:#ffda85;color:#0c1d4c}
+button,summary,a{touch-action:manipulation}
+.topline,.row,.nav,.actions,.legend,.run,.notes,.samplebar{display:flex;align-items:center;gap:1rem}
+.topline{padding:1.23rem 0;justify-content:space-between;border-bottom:2px solid var(--ink)}
+.topline a{font-size:.91rem;white-space:nowrap;font-weight:550}
+.columns{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);margin:1.85rem 0}
+.setup{padding-right:clamp(1.3rem,4vw,3.4rem)}
+.demo{border-left:1px solid var(--rule);padding-left:clamp(1.3rem,4vw,3.4rem)}
+.nav{gap:1.3rem;border-bottom:1px solid var(--rule);margin:.8rem 0 1rem}
+.nav button{color:var(--dim);font-weight:560;padding:.55rem .06rem .68rem;border-bottom:3px solid transparent;display:flex;align-items:center;gap:.41rem;margin-bottom:-1px;line-height:1.24;white-space:nowrap}
+.nav button[aria-pressed=true]{color:var(--blue);border-color:currentColor;font-weight:720}
+.nav svg{width:1.12em;height:1.12em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:.925rem;color:var(--dim);line-height:1.45}
+.copySource{margin:1rem 0;padding:.1rem 0 .1rem 1rem;border-left:3px solid var(--hot);font-size:1.035rem;letter-spacing:-.012em;line-height:1.53;overflow-wrap:anywhere;user-select:text}
+.actions{flex-wrap:wrap;gap:.4rem 1rem}
+.cta{background:var(--blue);color:white;border-radius:.35rem;font-size:.94rem;font-weight:660;padding:.77rem 1rem;display:inline-flex;gap:.6rem;align-items:center;justify-content:center}
+.cta svg{height:19px;width:19px;stroke:currentColor;stroke-width:1.7;fill:none}
+.textBtn{font-size:.925rem;font-weight:560;color:var(--blue);padding:0 .1rem;text-decoration:underline;text-underline-offset:4px}
+.status{margin:.62rem 0 0;color:var(--blue);line-height:1.35;font-weight:580;font-size:.9rem}
+.status:empty{margin:0}
+.after{margin-top:1rem;font-size:.92rem}
+code{font:500 .93em/1.5 "SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}
+.after code{font-weight:bold;color:var(--blue)}
+details{margin-top:.8rem}
+summary{font-weight:600;color:var(--blue);font-size:.93rem;cursor:pointer;padding:.41rem 0}
+details p{margin:.42rem 0 .75rem;font-size:.9rem;color:var(--dim);max-width:64ch}
+.run{gap:.4rem;background:var(--pale);padding:.28rem .55rem .28rem .82rem;margin:.45rem 0;justify-content:space-between;border-radius:.35rem}
+.run .textBtn{padding:0 .22rem;font-size:.88rem}
+.eyebrow{display:block;color:var(--dim);font-size:.72rem;letter-spacing:.125em;font-weight:730;text-transform:uppercase}
+.demo h2{margin:0 0 .82rem}
+.draft{margin:.5rem 0 1.12rem;line-height:1.45;color:var(--dim);font-size:.95rem}
+.draft strong{color:var(--ink)}
+.samplebar{gap:.23rem;margin:.52rem 0 .72rem;flex-wrap:wrap}
+.samplebar button{padding:.46rem .69rem;border:1px solid var(--rule);border-radius:10rem;font-weight:570;color:var(--dim);font-size:.86rem}
+.samplebar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.quote{font-style:italic;font-size:1.04rem;line-height:1.35;letter-spacing:-.022em;min-height:2.85em;text-wrap:pretty}
+.stub{position:relative;background:var(--cream);padding:.87rem 1.15rem 1.06rem;border-top:2px dashed #ca9957;min-height:7.4rem;margin-top:.4rem}
+.stub:before,.stub:after{content:"";position:absolute;top:calc(50% - .45rem);width:.9rem;height:.9rem;background:var(--paper);border-radius:50%}
+.stub:before{left:-.45rem}.stub:after{right:-.45rem}
+.stub .eyebrow{color:var(--signal)}
+.result{font-size:clamp(1.15rem,1.93vw,1.36rem);font-weight:640;letter-spacing:-.034em;line-height:1.24;margin-top:.35rem;text-wrap:balance}
+.caption{font-size:.8rem;color:var(--dim);margin-top:.65rem}
+.notes{border-top:1px solid var(--rule);justify-content:space-between;align-items:flex-start;gap:1rem 2.5rem;flex-wrap:wrap;padding:.7rem 0}
+.notes details{margin:0;flex:1 1 16rem}
+.notes summary{color:var(--ink)}
+.notes p{overflow-wrap:anywhere}
+.fallback{display:block;width:100%;margin-top:.8rem;resize:vertical;min-height:8.8rem;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--blue);padding:.8rem;border-radius:.25rem}
+.underlink{display:inline-flex;align-items:center;gap:.28rem;white-space:nowrap}
+@media(hover:hover){a:hover,summary:hover,.textBtn:hover,.nav button:hover{color:var(--signal)}.cta:hover{background:var(--ink)}.samplebar button:hover{border-color:var(--blue)}}
+@media (prefers-reduced-motion:no-preference){button{transition:color .14s,background .14s,border-color .14s}.stub[data-flip] .result{animation:appear .22s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(3px)}}}
+@media(max-width:960px){.nav{gap:.9rem}.nav button{font-size:.94rem}.samplebar button{padding-inline:.65rem}.nav svg{display:none}}
+@media(max-width:790px){:root{font-size:16px}main{width:min(620px,91vw);margin-top:1rem}.columns{grid-template-columns:1fr;margin:1.45rem auto;gap:1.55rem}.setup{padding-right:0}.demo{border-left:none;border-top:1px solid var(--rule);padding:1.5rem 0 0}h1{max-width:33rem}.topline{padding:1rem 0;gap:.6rem}.nav{gap:1.28rem}.nav button{font-size:1rem}.nav svg{display:block}.quote{min-height:0}.stub{min-height:6rem;margin-top:.9rem}.notes{gap:.3rem}.notes details{flex-basis:100%}.samplebar{gap:.42rem}.caption{font-size:.87rem}}
+@media(max-width:515px){main{width:90vw}.topline{display:block}.topline a{display:inline-block;margin-top:.5rem;font-size:.82rem}.nav{gap:clamp(.72rem,4.1vw,1.28rem);margin-top:.45rem}.nav button{font-size:clamp(.87rem,3.96vw,1rem)}.nav svg{display:none}.samplebar button{padding:.45rem .63rem}.actions{gap:.36rem .91rem}.cta{font-size:.92rem}.textBtn{font-size:.9rem}}
+@media(max-width:340px){.samplebar{gap:.28rem}.samplebar button{font-size:.78rem;padding-inline:.55rem}.nav{gap:.6rem}.run{font-size:.86rem}}
+@media print{main{width:100%}button,.topline a,.nav,.actions,.samplebar,.status,.fallback{display:none}.columns{display:block}.setup,.demo{border:none;padding:0;margin:1.5rem 0}header>svg{max-width:40rem}}</style>
+<noscript><style>.actions,.samplebar,.nav,.scriptOnly{display:none}</style></noscript>
+</head>
+<body>
+<main>
+<header>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="cover-title cover-desc">
+<title id="cover-title">Kept</title>
+<desc id="cover-desc">A cream and vermilion bus waits by the lit entrance to a print fair under a crescent moon. A perforated ticket stub carries the name Kept.</desc>
+<defs>
+ <clipPath id="vista"><rect width="1200" height="280" rx="18"/></clipPath>
+ <pattern id="windows" width="20" height="25" patternUnits="userSpaceOnUse"><path fill="#7591dd" d="M3 4h5v9H3zm9 0h5v9h-5z"/></pattern>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#18295e" stroke-width="1" opacity=".32" d="M0 5 5 0"/></pattern>
+ <path id="spark" d="M0-11Q1-1 9 0 1 1 0 11-1 1-9 0-1-1 0-11Z" fill="#fff1bb"/>
+ <g id="wheel"><circle r="23" fill="#101e42"/><circle r="13.4" fill="#fff5da"/><circle r="9.6" fill="#223a75"/><circle r="4.6" fill="#ffbb54"/><path d="M-17 0A17 17 0 0 1 0 -17" stroke="#4967ad" stroke-width="2" fill="none"/></g>
+ <g id="bay"><rect width="35" height="33" rx="4" fill="#182f6c"/><path d="M2 5q0-3 4-3h25q2 0 2 3v21H2Z" fill="#f9c573"/><path d="M2 9h31m-15.5-7v24" stroke="#495083" stroke-width="2"/></g>
+ <g id="rider"><circle r="5.8" fill="#192f67"/><path d="M-10 14q1-10 10-10t10 10Z" fill="#192f67"/></g>
+ <g id="arch"><path d="M0 68V25a22 22 0 0 1 44 0v43" fill="#ffce75"/><path d="M4 68V25a18 18 0 0 1 36 0v43" fill="#fff2be"/><path stroke="#c64931" stroke-width="3" d="M1 26h42m-21 1v41M22 25 9 10m13 15 13-15M22 24V2"/><path d="M6 65V30h13v35m6 0V30h13v35" fill="#fc9a48"/><path d="M12 46h4m11 0h4" stroke="#162551" stroke-width="2.3"/></g>
+ <g id="leaf"><path d="M0 0Q-7-30-29-34-26-10 0 0Z" fill="#132357"/></g>
+</defs>
+<g clip-path="url(#vista)">
+ <rect width="1200" height="280" fill="#2246ba"/>
+ <path d="M366 200 438 95l59 56 119-93 155 112L953 64l111 62 136-99v253H366Z" fill="#365ad0"/>
+ <g fill="#ffecbd">
+  <path d="M763 29a39 39 0 1 0 41 53 34 34 0 0 1-41-53Z"/>
+  <circle cx="600" cy="77" r="2"/><circle cx="904" cy="39" r="1.8"/><circle cx="450" cy="80" r="2"/><circle cx="823" cy="59" r="1.7"/><circle cx="648" cy="44" r="2"/><circle cx="1172" cy="27" r="2"/><circle cx="1090" cy="43" r="2"/><circle cx="695" cy="91" r="2"/>
+ </g>
+ <use href="#spark" x="405" y="49"/><use href="#spark" x="574" y="39"/><use href="#spark" x="690" y="59"/><use href="#spark" x="852" y="27"/><use href="#spark" x="1128" y="51"/>
+ <path d="M367 122h39V92h14v-8h12v8h24v61h32V84h16V68h8v16h21v54h24v-31h23v17h10v-9h35v43h93v-33h27v27h123V97h20V83h8v14h32v48h65V98h29v49h75V86h82v141H367Z" fill="#203b94"/>
+ <path d="M409 98h42v72h-42zm82-7h39v68h-39zm381 12h49v75h-49zm250-7h60v81h-60z" fill="url(#windows)"/>
+ <path d="M416 105h6v8h-6zm80 10h6v8h-6zm402-9h6v8h-6zm-11 24h7v7h-7z" fill="#ffcb72"/>
+ <path d="m366 201 69-27 75 18 101-10 113 9 118-16 72 27 94-16 96 10 96-30v90H366Z" fill="#13285b"/>
+ <g id="hall">
+  <path d="M940 110h229v117H940z" fill="#fa663d"/>
+  <path d="m936 108 86-34 85 34zm170 0 51-27 45 27z" fill="#ffe5b3"/>
+  <path d="m948 107 74-27 71 27z" fill="#ef5936"/>
+  <rect x="1104" y="108" width="76" height="112" fill="#bd422f"/>
+  <path d="M940 137h240v86H940Z" fill="url(#hatch)"/>
+  <use href="#arch" x="951" y="144"/><use href="#arch" x="1001" y="144"/><use href="#arch" x="1051" y="144"/>
+  <path fill="#172963" d="M1010 212v-37h12v37zm8-15h2v4h-2z"/>
+  <path stroke="#fff1c8" stroke-width="5" d="M935 108h245m-244 30h171"/>
+  <path stroke="#193065" stroke-width="3" d="M937 112h171"/>
+  <text x="1022" y="131" fill="#fff9dc" font-family="Georgia,serif" text-anchor="middle" font-weight="bold" font-size="15" letter-spacing="2.2">PRINT FAIR</text>
+  <path d="M938 211h168v6H938zm-9 6h184v6H929z" fill="#ffc265"/>
+  <path d="M1022 75V30" stroke="#112554" stroke-width="3"/>
+  <path d="M1024 30q15 8 27 4t25 0l-9 11 8 7q-14-5-26 0t-25-2z" fill="#ff7542"/>
+  <path d="M1025 37q15 7 29 2" stroke="#ffedbd" fill="none" stroke-width="3"/>
+  <circle cx="1022" cy="29" r="3" fill="#ffe8b4"/>
+ </g>
+ <path fill="#f7c77c" d="M366 218h835v11H366z"/>
+ <path fill="#152756" d="M366 224h835v56H366z"/>
+ <path d="M445 258h86m-133 0h18m258 0h98m150 0h76m16 0h16" stroke="#4967ac" stroke-width="4"/>
+ <path d="m938 206 255 37v34l-254-63" fill="#fdaf55" opacity=".46"/>
+ <g stroke="#132456" stroke-width="5" fill="none">
+  <path d="M874 218V106q0-26-30-26h-8"/>
+  <path d="M456 216V133"/>
+ </g>
+ <path d="M823 88h30l-6-9h-18Z" fill="#101f4a"/><path d="M828 88a10 10 0 0 0 20 0Z" fill="#ffdc84"/>
+ <path d="m829 92-42 124h109L847 92Z" fill="#ffdc84" opacity=".14"/>
+ <g id="last-bus">
+  <path d="M536 140h249l15 9q16 5 23 21l14 26v29l-8 6H501q-9 0-9-7v-66q0-18 44-18Z" fill="#f76538" stroke="#182550" stroke-width="4"/>
+  <path d="M492 193v-35q0-19 44-19h244q31 1 44 32l9 22Z" fill="#fff1cc"/>
+  <rect x="519" y="133" width="220" height="7" rx="3.5" fill="#e45136"/>
+  <rect x="541" y="127" width="49" height="7" rx="2" fill="#fff0c8"/>
+  <use href="#bay" x="501" y="152"/><use href="#bay" x="541" y="152"/><use href="#bay" x="581" y="152"/><use href="#bay" x="621" y="152"/><use href="#bay" x="661" y="152"/><use href="#bay" x="701" y="152"/>
+  <use href="#rider" transform="translate(513 169) scale(.88)"/><use href="#rider" transform="translate(567 169) scale(.89)"/><use href="#rider" transform="translate(631 169) scale(.9)"/><use href="#rider" transform="translate(647 172) scale(.68)"/><use href="#rider" transform="translate(689 169) scale(.92)"/>
+  <path d="M741 226v-71q0-4 4-4h30q4 0 4 4v71zM786 184v-31q19-1 31 20l8 14h-36q-3 0-3-3" fill="#132556"/>
+  <path d="M746 155h11v47h-11zm16 0h11v47h-11zM790 157q13-1 30 26h-30Z" fill="#869eda"/>
+  <path d="M746 205h11v16h-11zm16 0h11v16h-11z" fill="#354987"/>
+  <path d="M786 193h42l9 12v18h-51Z" fill="#ef522f"/>
+  <path d="M493 191h245m-239 24h234m48 0h45" stroke="#ffc367" stroke-width="3"/>
+  <path d="M493 223h244m45 0h59" stroke="#9f352a" stroke-width="5"/>
+  <rect x="829" y="202" width="11" height="12" rx="3" fill="#fff6cd"/>
+  <rect x="490" y="199" width="7" height="10" rx="2" fill="#a63332"/>
+  <path d="m840 203 155 17v23l-155-30z" fill="#fff1ba" opacity=".5"/>
+  <use href="#wheel" x="548" y="224"/><use href="#wheel" x="711" y="224"/><use href="#wheel" x="807" y="224"/>
+  <path stroke="#fff5da" stroke-width="2" d="M605 205h53m-46 4h38"/>
+ </g>
+ <g id="bus-stop">
+  <path d="M916 224V136" stroke="#102552" stroke-width="5"/>
+  <circle cx="916" cy="134" r="17" fill="#fff1c8" stroke="#172454" stroke-width="3"/><circle cx="916" cy="134" r="10" fill="none" stroke="#f9633c" stroke-width="4"/>
+  <rect x="901" y="131" width="30" height="6" fill="#182f63"/><path d="M908 223h16" stroke="#172454" stroke-width="5"/>
+ </g>
+ <g fill="#122351">
+  <path d="M1159 259 1154 101l-7 5 2 150z"/>
+  <path d="M1121 144q-30-16-14-39-8-32 23-34 27-25 51 5 21-1 22 26 35 30 0 54-9 18-44 11-35 8-38-23Z"/>
+  <path d="M1127 280q-2-28 15-26 5-32 28-19 12-22 42-10v55Z"/>
+  <path d="M380 274q-5-38 15-42-8-21 15-24 20-5 24 14 26-4 26 20 31 2 36 38H369Z"/>
+ </g>
+ <path d="M1154 192v-71m0 44-26-31m27 9 26-34m-26 31-12-25" stroke="#475ca1" stroke-width="3" fill="none"/>
+ <g transform="translate(1158 273)"><use href="#leaf"/><use href="#leaf" transform="rotate(42)"/><use href="#leaf" transform="rotate(83) scale(1.25)"/><use href="#leaf" transform="rotate(-28) scale(1.45)"/></g>
+ <path d="M0 0h367v280H0z" fill="#fff3d3"/>
+ <path d="M349 0v280" stroke="#203f9d" stroke-dasharray="5 7" stroke-width="2" opacity=".8"/>
+ <path d="M34 42h153m83 0h47M34 238h47m83 0h153" stroke="#1c3793" stroke-width="2.6"/>
+ <g fill="#ed522e"><circle cx="202" cy="42" r="5"/><circle cx="222" cy="42" r="5"/><circle cx="242" cy="42" r="5"/><circle cx="101" cy="238" r="5"/><circle cx="121" cy="238" r="5"/><circle cx="141" cy="238" r="5"/></g>
+ <text x="160" y="172" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="132" font-style="italic" font-weight="bold" letter-spacing="-9" fill="#152e78">Kept</text>
+ <path d="M296 82q1 20 17 21-16 0-17 21-1-21-17-21 16-1 17-21Z" fill="#f35934"/>
+ <path d="M64 193q46-12 112-8m58 0q26-1 57 5" fill="none" stroke="#f35934" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>
+<div class="topline">
+<h1>Kept helps your assistant revise from the feedback you already give.</h1>
+<a href="#privacy" id="privacyLink">What gets saved?</a>
+</div>
+</header>
+<div class="columns">
+<section class="setup" aria-labelledby="begin">
+<h2 id="begin">Get started</h2>
+<div class="nav" role="group" aria-label="Where to use Kept">
+ <button data-app="chat" aria-pressed="true"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3h16v12H9l-6 4zM7 8h8m-8 3h5"/></svg>Any chat</button>
+ <button data-app="codex" aria-pressed="false"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m6 6-5 5 5 5m10-10 5 5-5 5M13 3 9 19"/></svg>Codex</button>
+ <button data-app="claude" aria-pressed="false"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="20" height="16" rx="2"/><path d="m5 8 3 3-3 3m6 0h5"/></svg>Claude Code</button>
+</div>
+<div id="chat">
+<p class="note">Paste this above your next request. In a new chat, include the draft and the comment that matters.</p>
+<p id="prompt" class="copySource">Use this conversation and my edits to see what worked and what still gets in the way. Keep the parts I chose. Let today’s request take priority. If I repeat myself, try a different fix. Make a useful first pass and check it. Ask one specific question only if the answer would change the result.</p>
+</div>
+<div id="installed" hidden>
+<p class="note">Open the unzipped <strong>Kept</strong> folder in <span class="appname"></span>. Paste this setup message once. <a class="underlink" href="https://github.com/pranjalbhatia710/kept/releases/latest/download/Kept.zip">Get the ZIP ↗</a></p>
+<p id="message" class="copySource"></p>
+</div>
+<div class="actions">
+<button class="cta" id="copy"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="7" y="7" width="12" height="13" rx="1.6"/><path d="M5 15H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v2"/></svg><span id="buttonLabel">Copy prompt</span></button>
+<button class="textBtn" id="try">Copy with example</button>
+</div>
+<div id="next" hidden>
+<p class="after">Then open your project in a new session and try <code id="invoke"></code></p>
+<details id="terminal">
+ <summary>Install from Terminal instead</summary>
+ <p>From the unzipped folder, run this with Python 3.</p>
+ <div class="run"><code id="cmd"></code><button class="textBtn" id="copyCommand" aria-label="Copy terminal command">Copy</button></div>
+ <p>Use <code>both</code> to set up both apps. For a single project, append <code>--project "/path/to/project"</code>. On Windows use <code>py</code> in place of <code>python3</code>.</p>
+</details>
+</div>
+<p id="status" class="status" role="status"></p>
+<textarea hidden readonly id="manual" class="fallback" aria-label="Text to copy manually"></textarea>
+<noscript>
+<p>Copy the paragraph above. To install in a coding assistant, put the included <code>skills/kept</code> folder in <code>~/.agents/skills/</code> for Codex or <code>~/.claude/skills/</code> for Claude Code. Open a new session and try <code>$kept</code> or <code>/kept</code>, respectively.</p>
+</noscript>
+</section>
+<section class="demo" aria-labelledby="exampleTitle">
+<h2 id="exampleTitle">“Make it shorter.”</h2>
+<p class="draft"><strong>Original notice</strong> &nbsp;<span id="draft">Come along to our evening print fair! We close at 8:45 pm. The last bus leaves at 9 pm. Use the east door for step-free access.</span></p>
+<span class="eyebrow">Earlier in the conversation</span>
+<div class="samplebar" role="group" aria-label="Change the earlier comment">
+<button data-example="0" aria-pressed="true">Last bus</button>
+<button data-example="1" aria-pressed="false">Entrance</button>
+<button data-example="2" aria-pressed="false">Keep both</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<blockquote class="quote" id="quote">“This is for the group catching the last bus.”</blockquote>
+<div class="stub" id="stub"><span class="eyebrow">One possible rewrite</span><p class="result" id="rewrite">Print fair ends at 8:45 pm. Last bus at 9 pm.</p></div>
+</div>
+<p class="caption">Illustrative examples. <span class="scriptOnly">Switch the earlier comment to see which details survive.</span></p>
+</section>
+</div>
+<footer class="notes">
+<details id="privacy">
+<summary>What gets saved?</summary>
+<p>This page saves nothing. Copy buttons only use the clipboard. Your chat app has its own data and memory settings.</p>
+<p>Installing Kept copies the skill. It never imports chats. If you ask for a lasting preference, the optional helper can store a short note in plain text under <code>~/.local/state/kept/</code>. Both apps can use that store on the same account. Anything shown to a hosted assistant is visible in that session.</p>
+</details>
+<details>
+<summary>How do I change a preference?</summary>
+<p>Correct it in ordinary language. “This time, keep both details.” Your current request comes first. In a new plain chat, paste the context again.</p>
+<p>With the installed skill, try “Remember for event notices that the closing time comes first.” Later, “What did you save for event notices?” or “Forget the closing-time rule.” Optional tools need Python 3.11 or later on macOS or Linux and permission to access local files.</p>
+</details>
+<details>
+<summary>How do I remove Kept?</summary>
+<p>In an ordinary chat, stop using the prompt. To remove the installed skill, remove only the <code>kept</code> folder you added to <code>~/.agents/skills/</code> or <code>~/.claude/skills/</code>. For a project install, look under that project instead of your home folder.</p>
+<p>Saved local notes are separate. If needed, ask Kept to clear your Kept profile and verify the result before removing the skill.</p>
+</details>
+</footer>
+</main>
+<script>'use strict';
+const apps={
+  "codex": {
+    "name": "Codex",
+    "command": "python3 install.py codex",
+    "shortcut": "$kept",
+    "path": "~/.agents/skills/kept",
+    "message": "Install Kept for my Codex projects. Copy the skills/kept folder from here to ~/.agents/skills/kept. Leave any existing copy untouched. Verify SKILL.md in the destination and tell me how to try it. Don’t read my chats or save any preferences."
+  },
+  "claude": {
+    "name": "Claude Code",
+    "command": "python3 install.py claude",
+    "shortcut": "/kept",
+    "path": "~/.claude/skills/kept",
+    "message": "Install Kept for my Claude Code projects. Copy the skills/kept folder from here to ~/.claude/skills/kept. Leave any existing copy untouched. Verify SKILL.md in the destination and tell me how to try it. Don’t read my chats or save any preferences."
+  }
+};
+const examples=[
+  [
+    "This is for the group catching the last bus.",
+    "Print fair ends at 8:45 pm. Last bus at 9 pm."
+  ],
+  [
+    "This is for a sign by the stairs. People need a way in without steps.",
+    "Print fair · Step-free entrance at the east door."
+  ],
+  [
+    "This time I need the times and the step-free entrance on one sign.",
+    "Print fair ends at 8:45 pm. Last bus at 9 pm. Step-free entry at the east door."
+  ]
+];
+const el=id=>document.getElementById(id);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+let active='chat',example=0,ticket=0;
+
+function resetCopy(){
+  ticket++;
+  el('manual').hidden=true;
+  el('manual').value='';
+  el('status').textContent='';
+}
+function selectApp(name){
+  resetCopy();
+  active=name;
+  const isChat=name==='chat';
+  for(const b of all('[data-app]'))b.setAttribute('aria-pressed',String(b.dataset.app===name));
+  el('chat').hidden=el('try').hidden=!isChat;
+  el('installed').hidden=el('next').hidden=isChat;
+  el('terminal').open=false;
+  el('buttonLabel').textContent=isChat?'Copy prompt':'Copy setup message';
+  if(isChat)return;
+  const app=apps[name];
+  for(const n of all('.appname')) n.textContent=app.name;
+  el('message').textContent=app.message;
+  el('invoke').textContent=app.shortcut+' Make this shorter.';
+  el('cmd').textContent=app.command;
+}
+function selectExample(n){
+  resetCopy();
+  example=n;
+  for(const b of all('[data-example]')) b.setAttribute('aria-pressed',String(Number(b.dataset.example)===n));
+  el('quote').textContent='“'+examples[n][0]+'”';
+  el('rewrite').textContent=examples[n][1];
+  const stub=el('stub');
+  stub.removeAttribute('data-flip');
+  void stub.offsetWidth;
+  stub.setAttribute('data-flip','');
+}
+async function copyText(text,success){
+  resetCopy();
+  const id=ticket;
+  try{
+    await navigator.clipboard.writeText(text);
+    if(id===ticket) el('status').textContent=success;
+  }catch{
+    if(id!==ticket)return;
+    const manual=el('manual');
+    manual.hidden=false;
+    manual.value=text;
+    manual.focus();
+    manual.select();
+    manual.setSelectionRange(0,text.length);
+    el('status').textContent='Automatic copy is unavailable. Use Copy on the selected text below.';
+  }
+}
+for(const b of all('[data-app]')) b.addEventListener('click',()=>selectApp(b.dataset.app));
+for(const b of all('[data-example]')) b.addEventListener('click',()=>selectExample(Number(b.dataset.example)));
+el('copy').onclick=()=>active==='chat'
+  ?copyText(el('prompt').textContent,'Copied. Paste it above your request.')
+  :copyText(apps[active].message,'Copied. Paste in '+apps[active].name+' with the Kept folder open.');
+el('copyCommand').onclick=()=>copyText(apps[active].command,'Command copied. Run it from the unzipped folder.');
+el('try').onclick=()=>{
+  const sample=[el('prompt').textContent,el('draft').textContent,examples[example][0],'Make it shorter. Return just the revised notice.'];
+  copyText(sample.join('\n\n'),'Prompt and example copied. Paste into a chat to try it.');
+};
+el('privacyLink').onclick=()=>{el('privacy').open=true};
+if(location.hash==='#privacy')el('privacy').open=true;
+if(location.hash==='#codex'||location.hash==='#claude')selectApp(location.hash.slice(1));</script>
+</body></html>
