@@ -5,7 +5,7 @@ description: Revise a draft, design or code change using the person's feedback, 
 
 # Kept
 
-Use this conversation and my edits to see what worked and what still gets in the way. Keep the parts I chose. Let today’s request take priority. If I repeat myself, try a different fix. Make a useful first pass and check it. Ask one specific question only if the answer would change the result.
+Use this conversation and the person's edits to see what worked and what still gets in the way. Keep the parts they chose. Let today’s request take priority. If they repeat themselves, try a different fix. Make a useful first pass and check it. Ask one specific question only if the answer would change the result.
 
 ## In the work
 

@@ -79,6 +79,9 @@ def main():
         if args.project == "":
             raise ValueError("Provide an existing project path.")
         root = Path(args.project).expanduser().absolute() if args.project else Path.home()
+        if not root.is_dir():
+            where = "Project folder" if args.project else "Home folder"
+            raise ValueError(f"{where} not found at {root}.")
         check_directory(root)
         files = {name: read_file(SOURCE / name) for name in FILES}
         targets = TARGETS if args.target == "both" else [args.target]

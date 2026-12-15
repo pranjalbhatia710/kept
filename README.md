@@ -2,7 +2,7 @@
 
 # Kept
 
-Kept helps an assistant revise from the feedback you already give. Say “make it shorter” after mentioning the last bus, and the new notice should still tell people how to get home.
+Kept stops your AI from undoing the parts you already liked. It helps an assistant revise from the feedback you already give. Say “make it shorter” after mentioning the last bus, and the new notice should still tell people how to get home.
 
 **[Download Kept](https://github.com/pranjalbhatia710/kept/releases/latest/download/Kept.zip)** · [Get the interactive guide](https://github.com/pranjalbhatia710/kept/releases/latest/download/Start.html)
 
@@ -29,7 +29,7 @@ Unzip **Kept** and open **Start.html**. Choose your app, copy the setup message 
 | [Codex](https://developers.openai.com/codex/skills/) | `$kept Make this shorter.` | `python3 install.py codex` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `/kept Make this shorter.` | `python3 install.py claude` |
 
-Use `python3 install.py both` for both apps. No packages, separate model key or Graphify install required.
+Use `python3 install.py both` for both apps. No packages or separate model key required. [Graphify](NOTICE), an optional project index Kept can read, is not needed either.
 
 <details>
 <summary>Project-only, manual setup and removal</summary>
