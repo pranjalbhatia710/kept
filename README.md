@@ -2,51 +2,56 @@
 
 # Kept
 
-Kept stops your AI from undoing the parts you already liked. It helps an assistant revise from the feedback you already give. Say “make it shorter” after mentioning the last bus, and the new notice should still tell people how to get home.
+You asked for a shorter notice. The last bus still matters.
 
-**[Download Kept](https://github.com/pranjalbhatia710/kept/releases/latest/download/Kept.zip)** · [Get the interactive guide](https://github.com/pranjalbhatia710/kept/releases/latest/download/Start.html)
+Kept helps an assistant revise from feedback you already give. If you put a hand back into a photograph so customers can judge size, the next photo might use an ordinary pencil for scale. You can try it in any chat. In Codex and Claude Code, you can also let it carry feedback between sessions in a folder you choose.
+
+**[Download Kept](https://github.com/pranjalbhatia710/kept/releases/latest/download/Kept.zip)** · [Get the interactive guide](https://github.com/pranjalbhatia710/kept/releases/latest/download/Start.html) · [See the test and its failures](https://github.com/pranjalbhatia710/kept/tree/main/tests)
 
 ## Any chat
 
-Copy this above your request. In a new conversation, add your previous draft and the comment that matters.
+Paste this above your request.
 
 ```text
-Use this conversation and my edits to see what worked and what still
-gets in the way. Keep the parts I chose. Let today’s request take
-priority. If I repeat myself, try a different fix. Make a useful first
-pass and check it. Ask one specific question only if the answer would
-change the result.
+Use this conversation and my edits to see what worked and what still gets in the way. Keep what I chose. When I correct something, carry the reason into similar work. Today’s request wins. If I repeat myself, try a different fix. Make a useful first pass and check it. Ask one specific question only if the answer would change the result. If I say “Kept handoff”, give me up to three short, non-sensitive examples of what I chose and when, ready to paste into another chat.
 ```
 
-No installation needed. The prompt uses what the chat can see.
+The prompt uses what the chat can see. For a new chat, ask for **Kept handoff** in the old one, review the examples and paste them alongside the prompt. There is no automatic connection between ordinary chats.
 
 ## Codex and Claude Code
 
-Unzip **Kept** and open **Start.html**. Choose your app, copy the setup message and paste it in that app with the unzipped folder open. This works without a terminal. Start a new session in your project and select or paste a draft. The guide also includes a complete example you can copy.
+Unzip **Kept**, open **Start.html**, choose your app and copy the setup message. Paste it into the app with the unzipped folder open. Choose **Just the skill** to work with the current conversation or **Learn in one folder** to remember corrections. No extra model key, packages or [Graphify](NOTICE) index needed.
 
-| App | Try it on an existing draft | Or install from the unzipped folder |
+Prefer Terminal? Run one command from the unzipped folder.
+
+| App | Just the skill | Try on an existing draft |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `$kept Make this shorter.` | `python3 install.py codex` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `/kept Make this shorter.` | `python3 install.py claude` |
+| [Codex](https://developers.openai.com/codex/skills/) | `python3 install.py codex` | `$kept Make this shorter.` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 install.py claude` | `/kept Make this shorter.` |
 
-Use `python3 install.py both` for both apps. No packages or separate model key required. [Graphify](NOTICE), an optional project index Kept can read, is not needed either.
+### Learn in one folder · experimental
+
+Choose a private, non-sensitive folder you use alone. Requires Python 3.11+ on macOS or Linux. Replace the path with that folder. Use `codex` or `claude` instead of `both` to enable only one app.
+
+```sh
+python3 install.py both --learn "/path/to/your/project"
+```
+
+1. Review both [Codex hooks](https://learn.chatgpt.com/docs/hooks) in **Settings → Hooks** or `/hooks` and trust them if appropriate. In [Claude Code](https://code.claude.com/docs/en/hooks#userpromptsubmit), restart in a trusted project and check `/hooks`. Start a new session in the **exact folder**, including when you switch apps.
+2. Work as usual. For a quick check, say “I prefer short answers.” In a new session ask “Explain how a compass works.” Then send **Kept show** to check for `reply/length`. Use **Kept forget reply/length** to remove the test preference.
+3. **Kept pause** stops collection and recall. **Kept resume** restarts both. **Kept off** clears automatic notes and disables learning for this folder in both apps. [All controls and limits](skills/kept/references/learning.md).
+
+**Privacy.** Hooks are registered for the user account and check the working directory on each event. Only enabled folders learn. The helper imports no transcripts and makes no network calls. It saves up to 16 filtered feedback excerpts of up to 160 characters each, 64 structured observations and matching fingerprints in local plaintext under `~/.local/state/kept-learning/`. Evidence expires after 60 days on the next access. Filters can miss sensitive details. Enabled apps on the same account share this folder's notes. The host model sees selected context and may need permission to read excerpts.
+
+**Where it falls short.** Kept can miss a correction or retrieve an irrelevant one. On a small synthetic test both models made better choices with all six prior messages than with Kept alone. Keep the conversation when you can. [Read the results](https://github.com/pranjalbhatia710/kept/blob/main/tests/README.md).
 
 <details>
-<summary>Project-only, manual setup and removal</summary>
+<summary>Manual setup, updates and removal</summary>
 
-The installer copies the [skill folder](skills/kept) under `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. You can copy that folder by hand. Leave existing edits intact. If a copy differs, compare it before replacing anything.
+The installer copies the [skill](skills/kept) into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code by default. For both apps, use `python3 install.py both`. You can copy the skill by hand. On Windows use `py` for `python3` for a skill-only install. For a project-only copy, append `--project "/path/to/project"` to a skill-only command. Use `--dry-run` to preview changes.
 
-For one project, append `--project "/path/to/project"` to the command. Add `--dry-run` to preview the destination. On Windows use `py` for `python3`. If the skill is missing, restart the app and check the destination for `kept/SKILL.md`.
+The installer refuses to overwrite a different copy. Compare it and move the old `kept` folder outside the skills directory as a backup before updating. The installer leaves manually saved [explicit notes](skills/kept/references/memory.md) in their separate store under `~/.local/state/kept/`.
 
-To uninstall, remove only the `kept` folder you added to each skills directory. Removing a skill leaves saved choices intact.
-
-</details>
-
-<details>
-<summary>Memory is optional</summary>
-
-Installing Kept imports no conversations. Corrections apply to the current work. For a lasting choice, try “Remember for event notices that the closing time comes first.” You can also ask “What did you save for event notices?” or “Forget the closing-time rule.”
-
-The optional [local tools](skills/kept/references/memory.md) need Python 3.11+ on macOS or Linux. They store short notes in plain text under `~/.local/state/kept/`. Both apps can use that store on the same account. The assistant must invoke the tools with permission. Nothing runs in the background. Anything shown to a hosted assistant is visible in that session. Your chat app has its own data settings.
+To remove learning, first send **Kept off** in each enabled folder or run the installed helper’s `erase` command there. From the unzipped folder run `python3 install.py both --unhook` to remove the hook registrations. That command alone keeps earlier permissions and data. Remove only the `kept` skill folders you installed. Your host app manages its own conversation history and memory.
 
 </details>

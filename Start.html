@@ -30,6 +30,7 @@ button,summary,a{touch-action:manipulation}
 .nav button{color:var(--dim);font-weight:560;padding:.55rem .06rem .68rem;border-bottom:3px solid transparent;display:flex;align-items:center;gap:.41rem;margin-bottom:-1px;line-height:1.24;white-space:nowrap}
 .nav button[aria-pressed=true]{color:var(--blue);border-color:currentColor;font-weight:720}
 .nav svg{width:1.12em;height:1.12em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#optIn{margin:.5rem 0 1rem;padding:.7rem .8rem;background:var(--pale)}
 .note{font-size:.925rem;color:var(--dim);line-height:1.45}
 .copySource{margin:1rem 0;padding:.1rem 0 .1rem 1rem;border-left:3px solid var(--hot);font-size:1.035rem;letter-spacing:-.012em;line-height:1.53;overflow-wrap:anywhere;user-select:text}
 .actions{flex-wrap:wrap;gap:.4rem 1rem}
@@ -186,10 +187,15 @@ details p{margin:.42rem 0 .75rem;font-size:.9rem;color:var(--dim);max-width:64ch
  <button data-app="claude" aria-pressed="false"><svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="20" height="16" rx="2"/><path d="m5 8 3 3-3 3m6 0h5"/></svg>Claude Code</button>
 </div>
 <div id="chat">
-<p class="note">Paste this above your next request. In a new chat, include the draft and the comment that matters.</p>
-<p id="prompt" class="copySource">Use this conversation and my edits to see what worked and what still gets in the way. Keep the parts I chose. Let today’s request take priority. If I repeat myself, try a different fix. Make a useful first pass and check it. Ask one specific question only if the answer would change the result.</p>
+<p class="note">Paste this above your next request. To switch chats, ask for <strong>Kept handoff</strong> and bring the useful examples with you.</p>
+<p id="prompt" class="copySource">Use this conversation and my edits to see what worked and what still gets in the way. Keep what I chose. When I correct something, carry the reason into similar work. Today’s request wins. If I repeat myself, try a different fix. Make a useful first pass and check it. Ask one specific question only if the answer would change the result. If I say “Kept handoff”, give me up to three short, non-sensitive examples of what I chose and when, ready to paste into another chat.</p>
 </div>
 <div id="installed" hidden>
+<div class="samplebar" role="group" aria-label="How to use previous feedback">
+<button data-learning="off" aria-pressed="true">Just the skill</button>
+<button data-learning="on" aria-pressed="false">Learn in one folder</button>
+</div>
+<p id="optIn" class="note" hidden><strong>Experimental.</strong> For private, non-sensitive work on macOS or Linux. Hooks run for your account. In the folder you choose, up to 16 short feedback excerpts and 64 observations can be saved locally. The model may see selected notes. <a href="#privacy" id="learnPrivacy">Details</a></p>
 <p class="note">Open the unzipped <strong>Kept</strong> folder containing <code>install.py</code> in <span class="appname"></span>. Paste this setup message once. <a class="underlink" href="https://github.com/pranjalbhatia710/kept/releases/latest/download/Kept.zip">Get the ZIP ↗</a></p>
 <p id="message" class="copySource"></p>
 </div>
@@ -198,12 +204,13 @@ details p{margin:.42rem 0 .75rem;font-size:.9rem;color:var(--dim);max-width:64ch
 <button class="textBtn" id="try">Copy with example</button>
 </div>
 <div id="next" hidden>
+<p class="after" id="trust" hidden></p>
 <p class="after">In a new session, select or paste a draft and add <code id="invoke"></code> Or <button class="textBtn inline" id="fullExample">copy a complete example</button>.</p>
 <details id="terminal">
  <summary>Install from Terminal instead</summary>
- <p>From the unzipped folder, run this with Python 3.</p>
+ <p id="requirements">From the unzipped folder, run this with Python 3.</p>
  <div class="run"><code id="cmd"></code><button class="textBtn" id="copyCommand" aria-label="Copy terminal command">Copy</button></div>
- <p>Use <code>both</code> to set up both apps. For a single project, append <code>--project "/path/to/project"</code>. On Windows use <code>py</code> in place of <code>python3</code>.</p>
+ <p id="plainTerminal">Use <code>both</code> to set up both apps. For a single project, append <code>--project "/path/to/project"</code>. On Windows use <code>py</code> in place of <code>python3</code>.</p>
 </details>
 </div>
 <p id="status" class="status" role="status"></p>
@@ -232,15 +239,18 @@ details p{margin:.42rem 0 .75rem;font-size:.9rem;color:var(--dim);max-width:64ch
 <details id="privacy">
 <summary>What gets saved?</summary>
 <p>This page saves nothing. Copy buttons only use the clipboard. Your chat app has its own data and memory settings.</p>
-<p>Installing Kept copies the skill. It never imports chats. If you ask for a lasting preference, the optional helper can store a short note in plain text under <code>~/.local/state/kept/</code>. Both apps can use that store on the same account. Anything shown to a hosted assistant is visible in that session.</p>
+<p>Just the skill copies the instructions and helpers. It never imports chats. If you ask for a lasting preference, the optional helper can store a short note in plain text under <code>~/.local/state/kept/</code>. Both apps can use that store on the same account. Anything shown to a hosted assistant is visible in that session.</p>
+<p><strong>Learn in one folder</strong> adds two hooks to your app’s settings. They check each event and learn only in the exact folder you enabled. Both apps can share its notes. Local plaintext files in <code>~/.local/state/kept-learning/</code> contain matching fingerprints, structured choices and filtered excerpts of up to 160 characters each. Filters can miss private details. Evidence older than 60 days expires on next access.</p>
 </details>
 <details>
 <summary>How do I change a preference?</summary>
+<p>For folder learning, send <strong>Kept show</strong> to inspect choices, <strong>Kept undo</strong> to remove the latest one or <strong>Kept pause</strong> to pause collection and recall. Use <strong>Kept resume</strong> to restart.</p>
 <p>Correct it in ordinary language. “This time, keep both details.” Your current request comes first. In a new plain chat, paste the context again.</p>
 <p>With the installed skill, try “Remember for event notices that the closing time comes first.” Later, “What did you save for event notices?” or “Forget the closing-time rule.” Optional tools need Python 3.11 or later on macOS or Linux and permission to access local files.</p>
 </details>
 <details>
 <summary>How do I remove Kept?</summary>
+<p>If you used folder learning, send <strong>Kept off</strong> in each enabled folder first. That clears automatic notes and turns off learning there. From the unzipped folder run <code>python3 install.py both --unhook</code> to remove the hooks. Removing hooks alone leaves the notes and permissions in place.</p>
 <p>In an ordinary chat, start a new conversation or tell your assistant to disregard the Kept prompt. To remove the installed skill, remove only the <code>kept</code> folder you added to <code>~/.agents/skills/</code> or <code>~/.claude/skills/</code>. For a project install, look under that project instead of your home folder.</p>
 <p>Saved local notes are separate. If needed, ask Kept to clear your Kept profile and verify the result before removing the skill.</p>
 </details>
@@ -279,7 +289,7 @@ const examples=[
 ];
 const el=id=>document.getElementById(id);
 const all=selector=>Array.from(document.querySelectorAll(selector));
-let active='chat',example=0,ticket=0;
+let active='chat',example=0,ticket=0,learning=false;
 
 function resetCopy(){
   ticket++;
@@ -287,8 +297,12 @@ function resetCopy(){
   el('manual').value='';
   el('status').textContent='';
 }
-function selectApp(name){
+function selectApp(name,learn=false){
   resetCopy();
+  learning=learn && name!=='chat';
+  for(const b of all('[data-learning]'))b.setAttribute('aria-pressed',String((b.dataset.learning==='on')===learning));
+  el('optIn').hidden=el('trust').hidden=!learning;
+  el('plainTerminal').hidden=learning;
   active=name;
   const isChat=name==='chat';
   for(const b of all('[data-app]'))b.setAttribute('aria-pressed',String(b.dataset.app===name));
@@ -299,9 +313,18 @@ function selectApp(name){
   if(isChat)return;
   const app=apps[name];
   for(const n of all('.appname')) n.textContent=app.name;
-  el('message').textContent=app.message;
+  const trust=name==='codex'
+    ? 'Review both hooks in Codex Settings → Hooks or /hooks. Trust them only after review.'
+    : 'Restart Claude Code in the trusted project. Check /hooks for both Kept hooks.';
+  el('trust').textContent=trust+' Start a new session in the exact folder. Send “Kept show” to check it. “Kept off” clears this folder’s automatic notes and turns learning off.';
+  el('message').textContent=learning
+    ? 'Set up Kept for '+app.name+'. Ask which private project folder I want to use. Explain the two hooks and local feedback storage. Once I choose, run '+app.command+' --learn with that exact folder as a quoted argument. Leave existing edits and trust settings untouched. Import no history. Show me how to check the hooks and turn learning off.'
+    : app.message;
+  el('requirements').textContent=learning
+    ? 'Use Python 3.11 or later on macOS or Linux. Replace the example path with your private project folder. Run from the unzipped folder.'
+    : 'From the unzipped folder, run this with Python 3.';
   el('invoke').textContent=app.shortcut+' Make this shorter.';
-  el('cmd').textContent=app.command;
+  el('cmd').textContent=app.command+(learning?' --learn "/path/to/your/project"':'');
 }
 function selectExample(n){
   resetCopy();
@@ -331,12 +354,13 @@ async function copyText(text,success){
     el('status').textContent='Automatic copy is unavailable. Use Copy on the selected text below.';
   }
 }
+for(const b of all('[data-learning]')) b.addEventListener('click',()=>selectApp(active,b.dataset.learning==='on'));
 for(const b of all('[data-app]')) b.addEventListener('click',()=>selectApp(b.dataset.app));
 for(const b of all('[data-example]')) b.addEventListener('click',()=>selectExample(Number(b.dataset.example)));
 el('copy').onclick=()=>active==='chat'
   ?copyText(el('prompt').textContent,'Copied. Paste it above your request.')
-  :copyText(apps[active].message,'Copied. Paste in '+apps[active].name+' with the Kept folder open.');
-el('copyCommand').onclick=()=>copyText(apps[active].command,'Command copied. Run it from the unzipped folder.');
+  :copyText(el('message').textContent,'Copied. Paste in '+apps[active].name+' with the Kept folder open.');
+el('copyCommand').onclick=()=>copyText(el('cmd').textContent,learning?'Copied. Replace the example path before running.':'Command copied. Run it from the unzipped folder.');
 el('try').onclick=()=>{
   const sample=[el('prompt').textContent,el('draft').textContent,examples[example][0],'Make it shorter. Return just the revised notice.'];
   copyText(sample.join('\n\n'),'Prompt and example copied. Paste into a chat to try it.');
@@ -345,7 +369,7 @@ el('fullExample').onclick=()=>{
   const sample=[examples[example][0],el('draft').textContent,'Make it shorter. Return just the revised notice.'];
   copyText(apps[active].shortcut+' '+sample.join(' '),'Example copied. Paste in a new '+apps[active].name+' session.');
 };
-el('privacyLink').onclick=()=>{el('privacy').open=true};
+el('learnPrivacy').onclick=el('privacyLink').onclick=()=>{el('privacy').open=true};
 if(location.hash==='#privacy')el('privacy').open=true;
 if(location.hash==='#codex'||location.hash==='#claude')selectApp(location.hash.slice(1));</script>
 </body></html>
