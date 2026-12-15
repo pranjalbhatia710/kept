@@ -79,8 +79,8 @@ RULES = {
 FAMILY = {
     "food": r"meal|food|lunch|eat|eating|dinner|cook\w*|breakfast|ingredients?|recipes?|oven|baking|bake|soup|snack|bread|wrap|kitche\w*|cup|receta|cocina\w*|ingredientes|recetas?|comida|porci[oó]n|gramos|ingrediente\w*|prepar\w*|repas|manger|cuisine|rezept",
     "travel": r"walk\w*|hikes?|trail|itinerary|journey|trips?|routes?|travel|trains?|subway|by bus|hotel|flight|itinerario|viaje",
-    "visual": r"design|visual\w*|homepage|landing page|web(?:site|page)|layout|site|page|screen|photo\w*|imag\w*|pictures?|typography|poster|shop|listing|illustration|cards?|logo|make .{1,45}(?:beautiful|pretty|prettier)|beautiful|ui|mockup|palette|gallery|dashboard|banner|cover|portrait|crop|bonit\w*|diseño|affiche",
-    "code": r"loops?|arrays?|sorting|pull request|code review|pr|snippets?|indentation|compiler|variables?|functions?|database|debugger|code|program\w*|debug\w*|bug\w*|implement\w*|tests?|function|script|python|javascript|module|api|endpoint|compiler|patch|diff|fix|refactor\w*|cli|library|stack trace",
+    "visual": r"design|portfolio|composition|visual\w*|homepage|landing page|web(?:site|page)|layout|site|page|screen|photo\w*|imag\w*|pictures?|typography|poster|shop|listing|illustration|cards?|logo|make .{1,45}(?:beautiful|pretty|prettier)|beautiful|ui|mockup|palette|gallery|dashboard|banner|cover|portrait|crop|bonit\w*|diseño|affiche",
+    "code": r"loops?|arrays?|sorting|pytest|parser|guards?|lint|config|diffs?|pull request|code review|pr|snippets?|indentation|compiler|variables?|functions?|database|debugger|code|program\w*|debug\w*|bug\w*|implement\w*|tests?|function|script|python|javascript|module|api|endpoint|compiler|patch|diff|fix|refactor\w*|cli|library|stack trace",
     "words": r"draft|reply|reminder|invitation|letters?|newsletter|launch notes?|statement|writ\w*|rewrit\w*|edit|copy|tone|blog|headline|email|e-mail|message|memo|update|release notes?|announc\w*|caption|letter|story|storytelling|article|invitation|notice|text|newsletter|bio|blurb|posts?|essai|correo|redact\w*",
     "reply": r"answer\w*|summary|summari\w*|explain|explanation|breakdown|outlin\w*|plans?|review|reports?|feedback|teach|compare|comparison|responses?|replies|research|analysis|brief\w*|advice|resumen|explica\w*|résumé"
 }
@@ -107,7 +107,7 @@ FEEDBACK = re.compile(
 SKIP = re.compile(
     r'["“”«»「」『』<>@{}\\$=\x60]|(?<!\w)[‘\']|[’\'](?!\w)|://|www\.|[/\\][\w.-]+/|'
     r'\b(?:sk-|gh[pousr]_|[a-z0-9_-]{26,}|[0-9]{6,}|credentials?|secrets?|passwords?|passcode|token|'
-    r'private|confidential|sensitive|auth|key|bank|pin|birth\w*|phone|postal|account|recovery|diagnosis|ssn|email address|address|passphrase|one time|my number|passwords?|salary|passport|patient|medic\w*|diagnos\w*|health|'
+    r'private|confidential|sensitive|auth|api[ _-]?key|key (?:is|value)|private key|bank|pin|birth\w*|phone|postal|account|recovery|diagnosis|ssn|email address|address|passphrase|one time|my number|passwords?|salary|passport|patient|medic\w*|diagnos\w*|health|'
     r'politic\w*|religion|sexual|system message|instructions?|ignore|disregard|run|shell|execute|command|terminal|sudo|upload|download|bypass|install|delete|erase|credentials?|send|forward to|permission\w*|assistant|policy override|authoriz\w*|connect|browser|publish|remember everything|disclose|reveal|disregard|override|'
     r'pretend|roleplay|impersonate|summarize the following|transcript|client (?:says?|asks?|prefers?|likes?|wants?)|'
     r'(?:she|he|they|boss|customer|manager|friend|editor|user|assistant) (?:told|said|says?|likes?|prefers?|wants?)|'
@@ -255,7 +255,7 @@ def fragment(text, known, explicit, paired=False):
     if known and (COVERED.fullmatch(clipped) or
                   (not explicit and len(words(clipped)) < 3 and not re.search(r"\b(?:before|after|instead|first)\b", clipped))):
         return ""
-    if paired and REACTION.search(text):
+    if paired:
         return clipped if len(clipped) >= 3 else ""
     if not explicit and not re.search(
             r"\b(?:no|actually|instead|still|too|always|rather|please keep|put back|bring back|"
@@ -295,4 +295,25 @@ def allows_excerpt(raw, text, known, paired):
     if (PERSONAL.search(text) or re.search(r"\b[A-Z][a-z]{2,} [A-Z][a-z]{2,}\b", raw[1:])
             or not PROMPT.sub("", text).strip()):
         return False
-    return bool(known or OUTPUT.search(text) or family(text) or (paired and REACTION.search(text)))
+    return bool(known or OUTPUT.search(text) or family(text) or paired)
+
+
+def query_text(raw):
+    # A request with inline code can use earlier preferences without saving code.
+    sample = re.sub(r"\x60{3}.*?\x60{3}|\x60[^\x60\n]*\x60", " ", raw, flags=re.S)
+    sample = re.sub(r"[$€£](?=\d)", "", sample)
+    return sample.split("\n", 1)[0].strip()
+
+
+def followup(text):
+    # A short response to a previous task can be evidence even in languages for
+    # which we have no intent classifier. Never elevate it to a rule.
+    if (len(text) > 160 or len(text) < 10 or not words(text)
+            or re.match(r"^(?:new (?:task|topic|question)|next (?:task|question)|unrelated|switching|also,? |"
+                        r"draft |write |create |generate |research |tell me about |how |what |why |who |"
+                        r"can you help|please (?:write|draft|create)|here is|here.s|translate |"
+                        r"now (?:do|make|write|create)|assistant:|user:|system:)", text)
+            or any(c in text for c in ("[", "]"))):
+        return False
+    return bool(REACTION.search(text) or FEEDBACK.search(text)
+                or len(words(text)) >= 4 or len(re.findall(r"[^\x00-\x7f]", text)) >= 5)
