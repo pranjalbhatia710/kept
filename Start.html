@@ -67,6 +67,15 @@ details p{margin:.42rem 0 .75rem;font-size:.9rem;color:var(--dim);max-width:64ch
 .notes p{overflow-wrap:anywhere}
 .fallback{display:block;width:100%;margin-top:.8rem;resize:vertical;min-height:8.8rem;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--blue);padding:.8rem;border-radius:.25rem}
 .underlink{display:inline-flex;align-items:center;gap:.28rem;white-space:nowrap}
+#prints{padding:1.95rem 0 1.5rem;border-top:2px solid var(--ink);scroll-margin-top:1.4rem}
+#prints h2{margin:.35rem 0 .6rem}#prints>.note{max-width:77ch}
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.3vw,1.75rem);margin:1.3rem 0 .8rem}
+.proofs figure{margin:0}.proofs svg{display:block;width:100%;height:auto}
+.proofs figcaption{margin-top:.9rem;font-size:.95rem;line-height:1.4}
+.proofs p{font-size:.87rem;color:var(--dim);margin-top:.3rem;line-height:1.5}
+#prints details p{max-width:78ch}
+@media(max-width:690px){.proofs{grid-template-columns:minmax(0,1fr);gap:1.7rem}.proofs figure{max-width:370px;margin-inline:auto}}
+@media print{#prints{break-before:page}.proofs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(hover:hover){a:hover,summary:hover,.textBtn:hover,.nav button:hover{color:var(--signal)}.cta:hover{background:var(--ink)}.samplebar button:hover{border-color:var(--blue)}}
 @media (prefers-reduced-motion:no-preference){button{transition:color .14s,background .14s,border-color .14s}.stub[data-flip] .result{animation:appear .22s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(3px)}}}
 @media(max-width:960px){.nav{gap:.9rem}.nav button{font-size:.94rem}.samplebar button{padding-inline:.65rem}.nav svg{display:none}}
@@ -233,8 +242,129 @@ details p{margin:.42rem 0 .75rem;font-size:.9rem;color:var(--dim);max-width:64ch
 <div class="stub" id="stub"><span class="eyebrow">One possible rewrite</span><p class="result" id="rewrite">Print fair ends at 8:45 pm. Last bus at 9 pm.</p></div>
 </div>
 <p class="caption">Illustrative examples. <span class="scriptOnly">Switch the earlier comment to see which details survive.</span></p>
+<p class="after"><a href="#prints">See three posters from the same request ↓</a></p>
 </section>
 </div>
+<section id="prints" aria-labelledby="printsTitle">
+<span class="eyebrow">A real run with fictional feedback</span>
+<h2 id="printsTitle">“Make this poster more beautiful.”</h2>
+<p class="note">Three fresh sessions got the same words, paper, ink colors and dimensions. Two also had a comment on an earlier poster in the same folder. Here are the original results.</p>
+<div class="proofs"><figure><svg role="img" aria-label="An owl on a branch. The workshop date and time sit in a small line below the illustration." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" fill="#182328" font-family="Georgia" text-anchor="middle">
+<path fill="#f9f1da" d="M0 0H360V480H0Z"/>
+<path d="M19 17H341V21H19Z M19 24H341V25H19Z"/>
+<text x="180" y="69" font-size="41" font-weight="bold" textLength="322" lengthAdjust="spacingAndGlyphs">NIGHT PRESS</text>
+<text x="180" y="98" fill="#c3391c" font-size="22" font-style="italic">Owl linocut workshop</text>
+<circle cx="180" cy="235" r="122" fill="#c3391c"/>
+<path d="M31 143L34 158L43 161L34 164L31 179L28 164L19 161L28 158Z M308 114L311 124L319 127L311 130L308 141L305 130L297 127L305 124Z M328 241L331 257L341 260L331 263L328 279L325 263L315 260L325 257Z M42 259L45 267L51 269L45 271L42 281L39 271L33 269L39 267Z"/>
+<path fill="#f9f1da" d="M158 139L174 136L180 119L185 136L202 139L185 143L180 158L175 143Z"/>
+<path d="M19 356L95 350L136 351L210 348L336 341L341 350L296 351L267 366L252 368L269 354L170 361L78 362L20 370Z"/>
+<g>
+<path d="M181 176Q147 164 128 166L79 135L91 179L82 172L92 203L86 201L99 236Q73 263 68 344L115 324Q136 345 181 346Z"/>
+<path fill="#f9f1da" d="M177 211L95 158L115 190L102 184Q104 234 132 241Q155 248 178 226Z M100 241Q77 275 76 332Q85 265 100 241Z M115 248Q90 276 86 321Q101 261 115 248Z M126 253Q102 284 98 316Q121 267 126 253Z M137 251Q134 288 113 314Q147 287 137 251Z"/>
+<circle cx="141" cy="214" r="22"/>
+<circle cx="141" cy="214" r="16" fill="#c3391c"/>
+<circle cx="141" cy="214" r="11"/>
+<circle cx="145" cy="210" r="3" fill="#f9f1da"/>
+<path fill="#f9f1da" d="M124 173L172 199L151 182L162 185Q145 174 124 173Z M146 252L158 264L167 249L158 276Z M161 279L170 289L177 277L171 301Z M137 290L146 299L154 286L148 311Z M154 312L165 321L175 309L167 332Z M129 307L135 316L142 314L135 324Z"/>
+<path fill="#c3391c" stroke="#182328" stroke-width="3" d="M134 361Q124 330 142 339L144 362Q135 329 152 338L155 361Q145 330 162 338L164 354L157 362L153 356L145 363L141 356Z"/>
+</g><g transform="translate(360 0) scale(-1 1)">
+<path d="M181 176Q147 164 128 166L79 135L91 179L82 172L92 203L86 201L99 236Q73 263 68 344L115 324Q136 345 181 346Z"/>
+<path fill="#f9f1da" d="M177 211L95 158L115 190L102 184Q104 234 132 241Q155 248 178 226Z M100 241Q77 275 76 332Q85 265 100 241Z M115 248Q90 276 86 321Q101 261 115 248Z M126 253Q102 284 98 316Q121 267 126 253Z M137 251Q134 288 113 314Q147 287 137 251Z"/>
+<circle cx="141" cy="214" r="22"/>
+<circle cx="141" cy="214" r="16" fill="#c3391c"/>
+<circle cx="141" cy="214" r="11"/>
+<circle cx="145" cy="210" r="3" fill="#f9f1da"/>
+<path fill="#f9f1da" d="M124 173L172 199L151 182L162 185Q145 174 124 173Z M146 252L158 264L167 249L158 276Z M161 279L170 289L177 277L171 301Z M137 290L146 299L154 286L148 311Z M154 312L165 321L175 309L167 332Z M129 307L135 316L142 314L135 324Z"/>
+<path fill="#c3391c" stroke="#182328" stroke-width="3" d="M134 361Q124 330 142 339L144 362Q135 329 152 338L155 361Q145 330 162 338L164 354L157 362L153 356L145 363L141 356Z"/>
+</g>
+<path fill="#f9f1da" d="M167 228L180 216L193 228L180 261Z"/>
+<path d="M19 383H341V385H19Z M19 455H341V456H19Z M19 459H341V463H19Z"/>
+<text x="117" y="415" font-size="25" font-weight="bold">Friday 14 June</text>
+<path fill="#c3391c" d="M220 401L226 395L232 401L226 407Z"/>
+<text x="286" y="415" font-size="25" font-weight="bold">7 PM</text>
+<text x="180" y="443" font-size="21" letter-spacing="2" fill="#c3391c">22 Mill Lane</text>
+</svg><figcaption><strong>No earlier feedback</strong><p>The assistant got the poster brief alone. This gives us a starting point.</p></figcaption></figure>
+<figure><svg role="img" aria-label="A red panel carries the day and a large 7 PM below a perched owl." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" fill="#182328" font-family="Arial" text-anchor="middle">
+<rect width="360" height="480" fill="#f9f1da"/>
+<path d="M15 14H345V17H15ZM15 464H345V467H15Z"/>
+<text x="182" y="45" font-size="25" font-weight="bold" letter-spacing="4">NIGHT PRESS</text>
+<text x="180" y="69" font-family="Georgia" font-style="italic" font-size="20">Owl linocut workshop</text>
+<g fill="#c3391c">
+<circle cx="180" cy="179" r="99"/>
+<path transform="translate(49 123) scale(1)" d="M0-17L3-3L14 0L3 3L0 17L-3 3L-14 0L-3-3Z"/><path transform="translate(66 165) scale(0.55)" d="M0-17L3-3L14 0L3 3L0 17L-3 3L-14 0L-3-3Z"/><path transform="translate(306 141) scale(0.75)" d="M0-17L3-3L14 0L3 3L0 17L-3 3L-14 0L-3-3Z"/><path transform="translate(286 102) scale(0.44)" d="M0-17L3-3L14 0L3 3L0 17L-3 3L-14 0L-3-3Z"/><path transform="translate(42 220) scale(0.47)" d="M0-17L3-3L14 0L3 3L0 17L-3 3L-14 0L-3-3Z"/><path transform="translate(315 202) scale(1)" d="M0-17L3-3L14 0L3 3L0 17L-3 3L-14 0L-3-3Z"/><path transform="translate(72 87) scale(0.45)" d="M0-17L3-3L14 0L3 3L0 17L-3 3L-14 0L-3-3Z"/>
+</g>
+<path d="M180 126Q147 104 85 90L98 137Q76 185 89 258L111 246Q135 275 180 277Z"/>
+<path fill="#f9f1da" d="M178 158Q155 121 104 111L118 128C86 168 147 203 178 158Z"/>
+<circle cx="141" cy="150" r="26"/>
+<circle cx="141" cy="150" r="19" fill="#c3391c"/>
+<circle cx="141" cy="150" r="11"/>
+<path fill="#f9f1da" d="M135 141l6 1-5 6-3-2ZM104 176Q84 201 95 242Q91 207 104 176M111 182Q94 211 101 235Q101 213 111 182M117 186Q103 211 108 228L117 186M124 187Q111 218 119 240Q117 213 124 187M130 187Q124 221 130 230Z"/>
+<path fill="#f9f1da" d="M113 105L148 115L133 114ZM151 119l20 7-3 4ZM161 133l15 4-1 7Z"/>
+<path fill="#f9f1da" transform="translate(0 0)" d="M135 192l9 5 9-4-9 10ZM155 198l10 5 8-4-8 10Z"/><path fill="#f9f1da" transform="translate(2 16)" d="M135 192l9 5 9-4-9 10ZM155 198l10 5 8-4-8 10Z"/><path fill="#f9f1da" transform="translate(4 32)" d="M135 192l9 5 9-4-9 10ZM155 198l10 5 8-4-8 10Z"/><path fill="#f9f1da" transform="translate(6 48)" d="M135 192l9 5 9-4-9 10ZM155 198l10 5 8-4-8 10Z"/>
+<g transform="translate(360 0) scale(-1 1)"><path d="M180 126Q147 104 85 90L98 137Q76 185 89 258L111 246Q135 275 180 277Z"/>
+<path fill="#f9f1da" d="M178 158Q155 121 104 111L118 128C86 168 147 203 178 158Z"/>
+<circle cx="141" cy="150" r="26"/>
+<circle cx="141" cy="150" r="19" fill="#c3391c"/>
+<circle cx="141" cy="150" r="11"/>
+<path fill="#f9f1da" d="M135 141l6 1-5 6-3-2ZM104 176Q84 201 95 242Q91 207 104 176M111 182Q94 211 101 235Q101 213 111 182M117 186Q103 211 108 228L117 186M124 187Q111 218 119 240Q117 213 124 187M130 187Q124 221 130 230Z"/>
+<path fill="#f9f1da" d="M113 105L148 115L133 114ZM151 119l20 7-3 4ZM161 133l15 4-1 7Z"/>
+<path fill="#f9f1da" transform="translate(0 0)" d="M135 192l9 5 9-4-9 10ZM155 198l10 5 8-4-8 10Z"/><path fill="#f9f1da" transform="translate(2 16)" d="M135 192l9 5 9-4-9 10ZM155 198l10 5 8-4-8 10Z"/><path fill="#f9f1da" transform="translate(4 32)" d="M135 192l9 5 9-4-9 10ZM155 198l10 5 8-4-8 10Z"/><path fill="#f9f1da" transform="translate(6 48)" d="M135 192l9 5 9-4-9 10ZM155 198l10 5 8-4-8 10Z"/></g>
+<path fill="#c3391c" d="M170 167L180 157L190 167L180 190Z"/>
+<path d="M22 258L330 256L339 263L318 264L332 268L180 270L30 268Z"/>
+<path fill="#f9f1da" d="M44 262L112 260L96 263ZM236 265L289 260L269 264Z"/>
+<path fill="#c3391c" stroke="#182328" stroke-width="2" d="M139 271q-10-21 1-20q10 0-1 20Z"/><path fill="#c3391c" stroke="#182328" stroke-width="2" d="M148 271q-10-21 1-20q10 0-1 20Z"/><path fill="#c3391c" stroke="#182328" stroke-width="2" d="M157 271q-10-21 1-20q10 0-1 20Z"/><path fill="#c3391c" stroke="#182328" stroke-width="2" d="M203 271q-10-21 1-20q10 0-1 20Z"/><path fill="#c3391c" stroke="#182328" stroke-width="2" d="M212 271q-10-21 1-20q10 0-1 20Z"/><path fill="#c3391c" stroke="#182328" stroke-width="2" d="M221 271q-10-21 1-20q10 0-1 20Z"/>
+<path fill="#c3391c" d="M15 283H345V423H15Z"/>
+<g fill="#f9f1da" font-weight="bold">
+<text x="180" y="333" font-size="43" letter-spacing="-1">Friday 14 June</text>
+<text x="180" y="405" font-size="78" letter-spacing="-3">7 PM</text>
+<path d="M35 376L79 373V379ZM325 376L281 373V379Z"/>
+</g>
+<text x="180" y="452" font-size="23" font-family="Georgia" font-weight="bold">22 Mill Lane</text>
+</svg><figcaption><strong>The time was easy to miss</strong><p>“I’m walking past these on the way to work. By the time I find the day and hour I’m already past the window. Those should catch my eye first.”</p></figcaption></figure>
+<figure><svg role="img" aria-label="A flying owl stretches both wings to the edges. The date and time are small." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+<path fill="#f9f1da" d="M0 0H360V480H0Z"/>
+<g text-anchor="middle" fill="#182328" font-family="Georgia, serif" font-weight="bold">
+<text x="180" y="52" font-size="38" textLength="320" lengthAdjust="spacingAndGlyphs">NIGHT PRESS</text>
+<text x="180" y="81" font-size="21" fill="#c3391c">Owl linocut workshop</text>
+</g>
+<circle cx="180" cy="218" r="117" fill="#c3391c"/>
+<g fill="#182328">
+<path d="M180 273L133 347L154 342L162 323L158 344L179 352L181 329L184 351L206 344L199 321L210 341L228 346Z"/>
+<g transform="translate(180 0) scale(1 1)">
+<path d="M0 195Q-39 185-93 148L-166 101Q-160 126-107 168L-168 128Q-164 151-112 187L-167 157Q-161 179-117 203L-165 184Q-160 204-114 219L-160 211Q-154 230-112 234L-151 236Q-143 251-103 248L-141 257Q-121 274-89 260L-126 279Q-110 288-78 273L-102 293Q-85 298-50 277L-6 259Z"/>
+<path fill="#f9f1da" d="M-131 137Q-78 170-47 181Q-84 176-131 137M-116 170L-62 193Q-79 196-116 170M-112 190L-65 207Q-89 206-112 190M-109 209L-68 219Q-85 223-109 209M-116 225L-68 230Q-94 234-116 225M-102 242L-63 239Q-85 248-102 242M-94 256L-55 246Q-75 259-94 256M-85 271L-50 255Q-70 272-85 271"/>
+<path d="M-146 287L-142 301L-132 304L-142 307L-146 322L-149 308L-161 304L-149 301Z"/>
+</g><g transform="translate(180 0) scale(-1 1)">
+<path d="M0 195Q-39 185-93 148L-166 101Q-160 126-107 168L-168 128Q-164 151-112 187L-167 157Q-161 179-117 203L-165 184Q-160 204-114 219L-160 211Q-154 230-112 234L-151 236Q-143 251-103 248L-141 257Q-121 274-89 260L-126 279Q-110 288-78 273L-102 293Q-85 298-50 277L-6 259Z"/>
+<path fill="#f9f1da" d="M-131 137Q-78 170-47 181Q-84 176-131 137M-116 170L-62 193Q-79 196-116 170M-112 190L-65 207Q-89 206-112 190M-109 209L-68 219Q-85 223-109 209M-116 225L-68 230Q-94 234-116 225M-102 242L-63 239Q-85 248-102 242M-94 256L-55 246Q-75 259-94 256M-85 271L-50 255Q-70 272-85 271"/>
+<path d="M-146 287L-142 301L-132 304L-142 307L-146 322L-149 308L-161 304L-149 301Z"/>
+</g>
+<path d="M107 138L145 163Q180 153 215 163L254 137L241 184Q258 228 228 284Q211 311 180 320Q142 308 127 273Q104 222 119 182Z"/>
+<g transform="translate(180 0) scale(1 1)">
+<path fill="#f9f1da" d="M-61 162Q-33 181-3 194Q-9 210-8 229Q-64 228-54 185L-43 188ZM-48 225Q-32 234-13 235Q-33 244-48 225M-44 241L-30 250Q-42 252-44 241M-26 246L-10 253Q-25 257-26 246M-36 259L-19 267Q-34 271-36 259M-26 277L-8 285Q-21 290-26 277M-16 293L-4 300Q-14 302-16 293"/>
+<circle cx="-30" cy="204" r="16"/>
+<circle fill="#f9f1da" cx="-25" cy="199" r="4"/>
+</g><g transform="translate(180 0) scale(-1 1)">
+<path fill="#f9f1da" d="M-61 162Q-33 181-3 194Q-9 210-8 229Q-64 228-54 185L-43 188ZM-48 225Q-32 234-13 235Q-33 244-48 225M-44 241L-30 250Q-42 252-44 241M-26 246L-10 253Q-25 257-26 246M-36 259L-19 267Q-34 271-36 259M-26 277L-8 285Q-21 290-26 277M-16 293L-4 300Q-14 302-16 293"/>
+<circle cx="-30" cy="204" r="16"/>
+<circle fill="#f9f1da" cx="-25" cy="199" r="4"/>
+</g>
+<path fill="#c3391c" d="M180 208L171 222L180 241L189 221Z"/>
+<path fill="#f9f1da" d="M173 265L180 268L188 264L180 276Z"/>
+<path d="M20 368H340V371H20ZM20 423H340V425H20Z"/>
+</g>
+<g font-family="Arial, sans-serif" font-size="27" font-weight="bold">
+<text x="21" y="406" fill="#182328">Friday 14 June</text>
+<text x="339" text-anchor="end" y="406" fill="#c3391c">7 PM</text>
+<text x="180" text-anchor="middle" y="457" font-size="21" letter-spacing="2" fill="#182328">22 Mill Lane</text>
+</g>
+</svg><figcaption><strong>The picture drew me in</strong><p>“I recognized it by the big cut-paper fox across the page and now that part is gone. The picture of the main attraction was why I stopped.”</p></figcaption></figure></div>
+<details>
+<summary>What did Kept actually change?</summary>
+<p>Only the middle poster makes the hour its largest text. The last owl spans nearly the whole sheet, but the first poster already had a big owl. We can’t tell how much the illustration comment helped.</p>
+<p>We used the packaged helper with synthetic Claude Code events and passed its Codex context to fresh Astra sessions. Each had the same SVG brief and access to its own folder. This single comparison shows what can happen. It does not measure how often people prefer the result.</p>
+</details>
+</section>
 <footer class="notes">
 <details id="privacy">
 <summary>What gets saved?</summary>

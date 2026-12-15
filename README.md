@@ -45,6 +45,12 @@ python3 install.py both --learn "/path/to/your/project"
 
 **Where it falls short.** Kept can miss a correction or retrieve an irrelevant one. On a small synthetic test both models made better choices with all six prior messages than with Kept alone. Keep the conversation when you can. [Read the results](https://github.com/pranjalbhatia710/kept/blob/main/tests/README.md).
 
+## Same brief, different feedback
+
+![Three posters for an owl workshop. The middle version uses the largest type for 7 PM.](posters.svg)
+
+Three fresh assistants got the same workshop details and the same request to make the poster more beautiful. After feedback about missing the time, the hour became the biggest type. All three drew large owls. [See the exact setup and limitations](https://github.com/pranjalbhatia710/kept/tree/main/tests#one-open-ended-example).
+
 <details>
 <summary>Manual setup, updates and removal</summary>
 

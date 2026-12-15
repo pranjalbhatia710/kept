@@ -34,3 +34,16 @@ python3 -ISB tests/replay.py --packets /tmp/kept-new-packets
 The replay regenerates hints and rescores the recorded answers. It makes no model calls. For a new run, choose a fresh directory and give each file to a separate clean chat without the other files or answer key. Ask for ten lowercase a/b choices in order, treating earlier text only as evidence of preference. Score each condition using `python3 -ISB tests/replay.py --score NORTH SOUTH`, replacing the last two arguments with the two answer strings.
 
 The [Codex](https://learn.chatgpt.com/docs/hooks) and [Claude Code](https://code.claude.com/docs/en/hooks#userpromptsubmit) integrations use UserPromptSubmit and Stop. We checked hook discovery and removal in isolated host profiles and replayed synthetic events through the registered commands. Live hosted sessions and native memory comparisons remain untested.
+
+## One open-ended example
+
+![Three original workshop posters](../posters.svg)
+
+We installed the packaged helper for both apps with a fresh local profile for each attempt. In two profiles we replayed a Claude Code prompt to design a market poster, followed by one of these fictional corrections.
+
+- “I'm walking past these on the way to work. By the time I find the day and hour I'm already past the window. Those should catch my eye first.”
+- “I recognized it by the big cut-paper fox across the page and now that part is gone. The picture of the main attraction was why I stopped.”
+
+The third profile started empty. For each, we replayed a Codex prompt asking to make the workshop poster more beautiful for a neighborhood print shop window. Three separate GPT-6.3 Astra sessions got their corresponding hook output and a common brief. It fixed the five lines of copy, two ink colors, paper color, 360 × 480 canvas and Georgia or Arial type. Each could run the installed reader. We kept the first SVG from each session and included every result.
+
+Before opening the outputs we set two checks. The date and hour should share headline prominence for the passerby. The owl should be the main graphic and span at least half the width and one third of the height for the illustration case. A separate reviewer scored the three images without the histories. Only the center poster gave the hour and date headline prominence, using a red panel near the bottom. All three met the owl criterion, including the empty profile. We cannot attribute the owl's prominence to Kept. With one sample per condition, random variation could explain the differences. No real customer rated these designs.
