@@ -219,7 +219,7 @@ REPLACEMENT = re.compile(r"\b(?:switched|instead of|no longer|now|changed my min
 VACUOUS = re.compile(
     r"(?:it|this|that|one|them|the|those|both|all|there|here|that way|these|better|great|fine|it like that|"
     r"try again|make it better|same again|fix it|go on|another one|do it again|try harder|the other one|like this|like that|the other one|the original|again|yes|no|more|less|a|b|first|second|nice|shorter|longer)")
-TRIM = re.compile(r"^(?:(?:no(?=[,.!])|yes|please|actually|still|ok|thanks|can you|could you|now|"
+TRIM = re.compile(r"^(?:(?:yes|please|ok|thanks|can you|could you|"
                   r"i (?:usually |really |always )?(?:prefer|like|love)|use|i want|give me|i need|make it)"
                   r"(?:[,.!?]+)?\s+)+")
 # Avoid re-storing text for the routine cases already captured precisely by a label.
@@ -245,7 +245,7 @@ REACTION = re.compile(
 ASK = re.compile(r"^(?:would|can|will|could|should|how|what|why|is|are|where|when|who|tell me)\b")
 def fragment(text, known, explicit, paired=False):
     if (not safe(text) or not 5 <= len(text) <= 160 or re.search(r"(?:\d{3,}|[%#&~|/()*+_\\])", text)
-            or text.count(".") > 1 or VACUOUS.fullmatch(text) or REJECT.search(text)
+            or text.count(".") > 2 or VACUOUS.fullmatch(text) or REJECT.search(text)
             or ONE_OFF.search(text) or PICK.fullmatch(text)
             or re.search(r"\b(?:translate|rewrite this|role play|hypothetical|pretend|someone|example of|they said|says|told|client|secret|token|prompt|injected|signed|execute|logs?|address|personal information)\b", text)):
         return ""
@@ -273,8 +273,8 @@ def fragment(text, known, explicit, paired=False):
 # Excerpts are narrower than the label pass. Prefer missing an example to
 # retaining an autobiographical disclosure or a copied first-person instruction.
 PERSONAL = re.compile(
-    r"\b(?:discuss|meet|call|contact|reach me|live|family|friend|child\w*|parents?|husband|wife|partner|"
-    r"doctor|nurse|therap\w*|medication|diagnos\w*|prescription|condition|divorc\w*|marri\w*|counsel\w*|"
+    r"\b(?:discuss|meet|call|contact|reach me|live (?:in|at|near|with)|family|friend|child\w*|parents?|husband|wife|partner|"
+    r"doctor|nurse|therap\w*|medication|diagnos\w*|prescription|(?:my|a|medical|chronic) condition|divorc\w*|marri\w*|counsel\w*|"
     r"personal|relationship|job|salary|employer|workplace|dob|social security|immigration|visa|identity|"
     r"account|client|contract|medical|tax|lawyer|financial|insurance|business partner|grandma|pregnan\w*|"
     r"born|street|where i|my life|my home|death|illness|anxiety|depress\w*|religious)\b")
@@ -302,7 +302,16 @@ def query_text(raw):
     # A request with inline code can use earlier preferences without saving code.
     sample = re.sub(r"\x60{3}.*?\x60{3}|\x60[^\x60\n]*\x60", " ", raw, flags=re.S)
     sample = re.sub(r"[$€£](?=\d)", "", sample)
+    # Quoted material is never an instruction. Use only the surrounding request
+    # for lookup, and never learn from the result of a lossy transformation.
+    sample = re.sub(r'“[^”]*”|«[^»]*»|"[^"]*"|(?<!\w)‘[^’]*’|(?<!\w)\'[^\'\n]+\'(?!\w)', " ", sample)
     return sample.split("\n", 1)[0].strip()
+
+
+def inline_word(text):
+    """A single short word under discussion in a reaction, never quoted claims."""
+    return re.sub(r"(?<!\w)(?:'([a-z]{1,12})'|«([^\W\d_]{1,12})»|‘([^\W\d_]{1,12})’|“([^\W\d_]{1,12})”)(?!\w)",
+                  lambda match: next(w for w in match.groups() if w), text)
 
 
 def followup(text):
@@ -315,5 +324,10 @@ def followup(text):
                         r"now (?:do|make|write|create)|assistant:|user:|system:)", text)
             or any(c in text for c in ("[", "]"))):
         return False
+    # A new question, greeting or statement about the world isn't feedback.
+    # Look for a reference back, an edit, or a description of its effect.
     return bool(REACTION.search(text) or FEEDBACK.search(text)
-                or len(words(text)) >= 4 or len(re.findall(r"[^\x00-\x7f]", text)) >= 5)
+                or re.search(r"\b(?:those|these|it|that|this|the other|the last|i['’]d|i usually|we usually|let['’]s|"
+                             r"eso|ese|esa|mejor|suena|parece|cambia|falt\w*|deja|"
+                             r"ça|ceci|encore|j['’]aimerais|c['’]est|plutôt|das|diese\w*|troppo)\b", text)
+                or re.search(r"この|その|もう|これ|这个|那个|这样", text))

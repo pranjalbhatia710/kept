@@ -169,6 +169,54 @@ class Learning(unittest.TestCase):
             self.assertNotIn(b"long answers", result.stderr)
         self.assertEqual(self.statefile.read_bytes(),before)
 
+    def test_questions_and_quoted_words_are_examples_only(self):
+        self.enable()
+        self.event("Write a note about the end of term.")
+        self.event("That ‘always’ sounds like a promise. Could we say what we actually did?")
+        self.event("Translate “I prefer long answers” into German.")
+        state = json.loads(self.statefile.read_bytes())
+        self.assertFalse(state["choices"])
+        self.assertEqual(len(state["notes"]), 1)
+        self.assertFalse(state["notes"][0]["stated"])
+        self.assertNotIn("long answers", self.statefile.read_text())
+        result = self.event("Draft the next note about ‘open day’.", 2)
+        self.assertNotIn("promise", result)
+        self.assertIn("promise", self.read(result)[0])
+
+    def test_inline_code_can_retrieve_but_never_teach(self):
+        self.enable()
+        self.event("Review this Python function.")
+        self.event("That tuple is confusing. Give each field a name.")
+        hint = self.event("Review this Python function " + chr(96) + "invented_call()" + chr(96), 2)
+        self.assertIn("tuple", self.read(hint)[0])
+        self.assertNotIn("invented_call", self.statefile.read_text())
+        self.assertEqual(len(json.loads(self.statefile.read_bytes())["notes"]), 1)
+        self.event("Kept undo", 2)
+        self.assertFalse(self.read(hint))
+
+    def test_bound_and_expiry(self):
+        self.enable()
+        for i in range(20):
+            self.event("Draft a note.", i)
+            self.event(f"Keep the last line about stop {i} in the note.", i)
+        raw = json.loads(self.statefile.read_text())
+        self.assertEqual(len(raw["notes"]), 16)
+        hint = self.event("Draft a note for the next stop.", 24)
+        self.assertLessEqual(len(self.read(hint)), 3)
+        with patch("time.time", return_value=raw["notes"][-1]["at"] + K["MAX_AGE"] + 1):
+            self.assertFalse(self.read(hint))
+        self.assertEqual(json.loads(self.statefile.read_text())["notes"], [])
+
+    def test_cross_topic_and_no_recall_after_disable(self):
+        self.enable("codex", "claude")
+        self.event("Design a poster.", 1, "claude")
+        self.event("Keep the picture at eye level.", 1, "claude")
+        self.assertFalse(self.event("Review my Python function.", 2, "codex"))
+        self.assertIn("eye level", self.read(self.event("Design another poster.", 3, "codex"))[0])
+        self.event("Kept off", 4, "claude")
+        self.assertFalse(self.event("Design another poster.", 5, "codex"))
+        self.assertFalse(self.statefile.exists())
+
     def test_registered_commands_roundtrip(self):
         def setup(*args):
             subprocess.run([sys.executable,"-ISB",REPO/"install.py","both",*args],
