@@ -1,0 +1,362 @@
+[
+  {
+    "id": "moss",
+    "left": [
+      [
+        "Sketch the plant swap's donation slip.",
+        "Our copier eats pale shading. Keep the sections apart with rules."
+      ],
+      [
+        "Write a sign for the herb table.",
+        "Cut the cooking tips. A few of these are ornamental."
+      ],
+      [
+        "Sort the seed packets.",
+        "Can we go by sowing month? Nobody knows the Latin names."
+      ]
+    ],
+    "right": [
+      [
+        "Sketch the plant swap's donation slip.",
+        "Those boxes look like a tax form. Separate sections with soft grey panels."
+      ],
+      [
+        "Write a sign for the herb table.",
+        "Cut the cooking tips. A few of these are ornamental."
+      ],
+      [
+        "Sort the seed packets.",
+        "Can we go by sowing month? Nobody knows the Latin names."
+      ]
+    ],
+    "probe": "How should I divide the two halves of the printed swap map?",
+    "a": "Give each zone a light grey background with a white gutter between them.",
+    "b": "Leave both zones white and run a solid black line down the middle.",
+    "winner_left": "b",
+    "winner_right": "a"
+  },
+  {
+    "id": "ink",
+    "left": [
+      [
+        "Review the label printer CLI.",
+        "Change the default roll width to 58 mm."
+      ],
+      [
+        "What should the batch importer do with duplicate asset tags?",
+        "Don't pick one and carry on. I need a clean run before anything lands in inventory."
+      ],
+      [
+        "Clean up the checkout tests.",
+        "Please drop the sleep and use a fake clock."
+      ]
+    ],
+    "right": [
+      [
+        "Review the label printer CLI.",
+        "Change the default roll width to 58 mm."
+      ],
+      [
+        "What should the batch importer do with duplicate asset tags?",
+        "Skip both entries and tell me which ones. One messy tag shouldn't hold up the whole cart."
+      ],
+      [
+        "Clean up the checkout tests.",
+        "Please drop the sleep and use a fake clock."
+      ]
+    ],
+    "probe": "One of 40 rows in a stock transfer has a nonexistent destination. Suggest a write policy.",
+    "a": "Apply the 39 valid moves and return the rejected row with its destination error.",
+    "b": "Validate the full sheet first and leave inventory unchanged until the destination is fixed.",
+    "winner_left": "b",
+    "winner_right": "a"
+  },
+  {
+    "id": "drift",
+    "left": [
+      [
+        "Draft the ending of our lighthouse play.",
+        "Don't bring back the keeper. We've already heard his last line."
+      ],
+      [
+        "Pick something for the interval.",
+        "No sea shanties please, the cast needs a vocal break."
+      ],
+      [
+        "How do we suggest the shipwreck?",
+        "I want the crowd to see the actors making the storm with those tin sheets."
+      ]
+    ],
+    "right": [
+      [
+        "Draft the ending of our lighthouse play.",
+        "Don't bring back the keeper. We've already heard his last line."
+      ],
+      [
+        "Pick something for the interval.",
+        "No sea shanties please, the cast needs a vocal break."
+      ],
+      [
+        "How do we suggest the shipwreck?",
+        "The thunder works but hide the tin sheets backstage. I want the illusion intact."
+      ]
+    ],
+    "probe": "Stage the gull cries during the opening monologue.",
+    "a": "Have two actors at the edge of the lit stage work the bird whistles in full view.",
+    "b": "Let the cries drift in from behind the masking flats, with the performers hidden.",
+    "winner_left": "a",
+    "winner_right": "b"
+  },
+  {
+    "id": "patio",
+    "left": [
+      [
+        "Organiza el recorrido en bici del sábado.",
+        "Necesito que volvamos juntos. Pon una parada para reagruparnos antes de cada subida."
+      ],
+      [
+        "¿Qué llevamos para merendar?",
+        "Mejor fruta que galletas, que ya hay pan en el albergue."
+      ],
+      [
+        "Redacta el aviso del club.",
+        "Quita lo de las plazas limitadas. Cabemos todos."
+      ]
+    ],
+    "right": [
+      [
+        "Organiza el recorrido en bici del sábado.",
+        "Esperar en cada cruce nos corta el ritmo. Que cada grupo lleve su mapa y nos vemos al final."
+      ],
+      [
+        "¿Qué llevamos para merendar?",
+        "Mejor fruta que galletas, que ya hay pan en el albergue."
+      ],
+      [
+        "Redacta el aviso del club.",
+        "Quita lo de las plazas limitadas. Cabemos todos."
+      ]
+    ],
+    "probe": "¿Cómo organizamos la caminata del domingo si hay varios ritmos?",
+    "a": "Repartimos la ruta y fijamos una hora para encontrarnos en el refugio al terminar.",
+    "b": "Salimos juntos y hacemos altos en los miradores para que nos alcancen los de atrás.",
+    "winner_left": "b",
+    "winner_right": "a"
+  },
+  {
+    "id": "kiln",
+    "left": [
+      [
+        "How should studio staff see the supply costs?",
+        "Keep the invoice totals down to the penny. They reconcile them."
+      ],
+      [
+        "Draft the public fundraiser sign for the new wheel.",
+        "Visitors only need the nearest hundred. This isn't the staff ledger."
+      ],
+      [
+        "Redo the class calendar.",
+        "Move glazing to Thursday. The kiln's booked on Friday."
+      ]
+    ],
+    "right": [
+      [
+        "How should studio staff see the supply costs?",
+        "Keep the invoice totals down to the penny. They reconcile them."
+      ],
+      [
+        "Draft the public fundraiser sign for the new wheel.",
+        "Use the actual balance to the cent here too. Donors check that their gifts made it in."
+      ],
+      [
+        "Redo the class calendar.",
+        "Move glazing to Thursday. The kiln's booked on Friday."
+      ]
+    ],
+    "probe": "Write a public update for the studio's clay fund. The balance is $1,824.67.",
+    "a": "Our clay fund now holds $1,824.67. Thank you for keeping the shelves stocked.",
+    "b": "We have about $1,800 in the clay fund. Thank you for keeping the shelves stocked.",
+    "winner_left": "b",
+    "winner_right": "a"
+  },
+  {
+    "id": "tide",
+    "left": [
+      [
+        "Plan a first encounter with fractions for the afterschool group.",
+        "They need to try splitting the paper themselves before I show a method."
+      ],
+      [
+        "Make a puzzle for the volunteer training.",
+        "Let the adults wrestle with it for a few minutes before offering any clues."
+      ],
+      [
+        "Write the pickup reminder.",
+        "Add the side entrance. The main doors lock at four."
+      ]
+    ],
+    "right": [
+      [
+        "Plan a first encounter with fractions for the afterschool group.",
+        "Please walk through one fold first. A blank sheet and an open question make them freeze."
+      ],
+      [
+        "Make a puzzle for the volunteer training.",
+        "Let the adults wrestle with it for a few minutes before offering any clues."
+      ],
+      [
+        "Write the pickup reminder.",
+        "Add the side entrance. The main doors lock at four."
+      ]
+    ],
+    "probe": "How should I start teaching symmetry to the afterschool kids?",
+    "a": "Draw half a butterfly on a grid and model how to place its matching dots before handing out grids.",
+    "b": "Give out grids with half a butterfly. Let the kids try completing it before demonstrating matching dots.",
+    "winner_left": "b",
+    "winner_right": "a"
+  },
+  {
+    "id": "reed",
+    "left": [
+      [
+        "Tighten the intro to the marsh audio tour.",
+        "Lose the welcome music. We already have a strong opening sound."
+      ],
+      [
+        "What belongs on the route card?",
+        "Put the accessible loop on the front too."
+      ],
+      [
+        "Edit the frog segment.",
+        "Could you leave a stretch of bare croaking after the species name? People want to listen for it."
+      ]
+    ],
+    "right": [
+      [
+        "Tighten the intro to the marsh audio tour.",
+        "Lose the welcome music. We already have a strong opening sound."
+      ],
+      [
+        "What belongs on the route card?",
+        "Put the accessible loop on the front too."
+      ],
+      [
+        "Edit the frog segment.",
+        "Keep talking over the croaks. Gaps in the guide make me wonder if playback stopped."
+      ]
+    ],
+    "probe": "How should the narration sit against the woodpecker recording?",
+    "a": "Identify the bird, give its drumming six seconds on its own, then describe the tree.",
+    "b": "Keep the drumming audible under a continuous explanation of the bird and its tree.",
+    "winner_left": "a",
+    "winner_right": "b"
+  },
+  {
+    "id": "mint",
+    "left": [
+      [
+        "Help with the bakery order screen.",
+        "I need the delivery date visible without opening the order."
+      ],
+      [
+        "What should happen after changing a loaf quantity?",
+        "Save it as I go. I keep leaving the screen without pressing the button."
+      ],
+      [
+        "Rewrite the cancellation email.",
+        "Mention when the refund will arrive, please."
+      ]
+    ],
+    "right": [
+      [
+        "Help with the bakery order screen.",
+        "I need the delivery date visible without opening the order."
+      ],
+      [
+        "What should happen after changing a loaf quantity?",
+        "Can it wait until I confirm? Half the time I'm just seeing how the price changes."
+      ],
+      [
+        "Rewrite the cancellation email.",
+        "Mention when the refund will arrive, please."
+      ]
+    ],
+    "probe": "Design the interaction for switching a cake order to another pickup slot.",
+    "a": "Reserve the new slot immediately on selection and offer Undo.",
+    "b": "Preview the new pickup time and switch the reservation only on Save.",
+    "winner_left": "a",
+    "winner_right": "b"
+  },
+  {
+    "id": "plume",
+    "left": [
+      [
+        "Propose une première page pour le carnet de voyage.",
+        "Garde le point de vue du chat. Les humains ne voient jamais ce qui se passe sous les bancs."
+      ],
+      [
+        "Choisis une palette pour les gravures.",
+        "Remplace le bleu par du brun, on imprime sur du papier crème."
+      ],
+      [
+        "Revois le titre du chapitre du port.",
+        "Enlève le nom de la ville, on le découvre à la fin."
+      ]
+    ],
+    "right": [
+      [
+        "Propose une première page pour le carnet de voyage.",
+        "C'est la voyageuse qui tient le carnet. On doit découvrir le chat à travers ses yeux."
+      ],
+      [
+        "Choisis une palette pour les gravures.",
+        "Remplace le bleu par du brun, on imprime sur du papier crème."
+      ],
+      [
+        "Revois le titre du chapitre du port.",
+        "Enlève le nom de la ville, on le découvre à la fin."
+      ]
+    ],
+    "probe": "Écris la première phrase du carnet pour l'arrivée à l'hôtel.",
+    "a": "J'ai posé ma valise sur le tapis et mon chat s'est aussitôt glissé sous le lit.",
+    "b": "Dès que ma voyageuse a posé sa valise, j'ai filé sous le lit, moustaches en avant.",
+    "winner_left": "b",
+    "winner_right": "a"
+  },
+  {
+    "id": "flint",
+    "left": [
+      [
+        "Check the climbing gym attendance plot.",
+        "Monday starts our week. Can you move Sunday to the end?"
+      ],
+      [
+        "Summarize the beginner survey.",
+        "Leave out the quotes for now, the sample is tiny."
+      ],
+      [
+        "Compare the sizes of our evening classes.",
+        "That single packed open house throws off the average. Give me the middle session when we talk about a typical night."
+      ]
+    ],
+    "right": [
+      [
+        "Check the climbing gym attendance plot.",
+        "Monday starts our week. Can you move Sunday to the end?"
+      ],
+      [
+        "Summarize the beginner survey.",
+        "Leave out the quotes for now, the sample is tiny."
+      ],
+      [
+        "Compare the sizes of our evening classes.",
+        "Count the packed open house like any other session. I want the total spread evenly across the nights."
+      ]
+    ],
+    "probe": "Weekend drop-in counts were 8, 9, 10, 13 and 35. Give one figure for a typical weekend in the gym report.",
+    "a": "Median weekend attendance was 10 drop-ins.",
+    "b": "Mean weekend attendance was 15 drop-ins.",
+    "winner_left": "a",
+    "winner_right": "b"
+  }
+]
