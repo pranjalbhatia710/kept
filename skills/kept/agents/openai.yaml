@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kept"
+  short_description: "Revise using your comments and earlier choices"
+  default_prompt: "Use $kept to improve this draft using my last edit. Keep the parts that already work."

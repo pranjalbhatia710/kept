@@ -1,0 +1,15 @@
+Kept
+
+This standalone edition adapts the preference skill written for
+Graphify Preferences (commit 98e8842588e2d234fb7ae3686627825fe8b37477).
+It changes the instructions, setup, storage location and examples.
+Graphify is optional. No Graphify installation or API key is required.
+
+Graphify
+Copyright 2026 Safi Shamsi and the Graphify contributors.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Portions of this software were contributed under the MIT License prior to the
+relicensing and remain available under those terms. The original MIT license
+text is retained in LICENSE-MIT.
